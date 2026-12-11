@@ -64,7 +64,7 @@ if(newsTrack){
   card.setAttribute('aria-labelledby','news-card-top-1000');
   card.innerHTML=`
     <div class="news-card-meta"><time datetime="2026-12-11">11 декабря 2026</time><span>Достижение</span></div>
-    <img src="./news/top-1000-2026.webp" alt="Основатель Nodra на новостном баннере о включении проекта в ТОП-1000 университетских стартапов России 2026">
+    <img src="/news/top-1000-2026.webp" alt="Основатель Nodra на новостном баннере о включении проекта в ТОП-1000 университетских стартапов России 2026">
     <div class="news-card-content">
       <p class="news-card-version">NODRA / RECOGNITION 2026</p>
       <h3 id="news-card-top-1000">Nodra вошёл в ТОП-1000 университетских стартапов России 2026</h3>

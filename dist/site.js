@@ -54,21 +54,14 @@ if(newsTrack&&newsButtons.length){
 }
 
 
-// Featured news item: Nodra entered the Top 1000 university startups in Russia 2026.
+// Featured news item: use the complete announcement artwork as the card.
 if(newsTrack){
   const style=document.createElement('style');
-  style.textContent=`.news-card--featured{padding:18px}.news-card--featured>img{display:block;width:100%;height:174px;object-fit:cover;object-position:center 34%;border-radius:7px;border:1px solid #30343a}.news-card--featured .news-card-content{margin-top:16px}.news-card--featured h3{font-size:clamp(20px,2.1vw,27px)}.news-card--featured .news-card-content>p:last-child{margin-top:10px;font-size:13px;line-height:1.5}@media(max-width:540px){.news-card--featured{padding:14px}.news-card--featured>img{height:150px}.news-card--featured h3{font-size:22px}}`;
+  style.textContent=`.news-card--featured{padding:0!important;overflow:hidden;border:0!important;background:transparent!important}.news-card--featured>img{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;border:0;border-radius:12px}.news-card--featured>*:not(img){display:none!important}`;
   document.head.append(style);
   const card=document.createElement('article');
   card.className='news-card news-card--featured';
-  card.setAttribute('aria-labelledby','news-card-top-1000');
-  card.innerHTML=`
-    <div class="news-card-meta"><time datetime="2026-12-11">11 декабря 2026</time><span>Достижение</span></div>
-    <img src="/news/top-1000-2026.webp" alt="Основатель Nodra на новостном баннере о включении проекта в ТОП-1000 университетских стартапов России 2026">
-    <div class="news-card-content">
-      <p class="news-card-version">NODRA / RECOGNITION 2026</p>
-      <h3 id="news-card-top-1000">Nodra вошёл в ТОП-1000 университетских стартапов России 2026</h3>
-      <p>Проект Nodra включён в список ТОП-1000 университетских стартапов России 2026.</p>
-    </div>`;
+  card.setAttribute('aria-label','Nodra вошёл в ТОП-1000 университетских стартапов России 2026');
+  card.innerHTML=`<img src="/news/top-1000-2026.webp" alt="Nodra вошёл в ТОП-1000 университетских стартапов России 2026">`;
   newsTrack.prepend(card);
 }

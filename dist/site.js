@@ -65,3 +65,14 @@ if(newsTrack){
   card.innerHTML=`<img src="/news/top-1000-2026.webp" alt="Nodra вошёл в ТОП-1000 университетских стартапов России 2026">`;
   newsTrack.prepend(card);
 }
+
+// Always open the news carousel at its newest item.
+if(newsTrack){
+  const showLatestNews=()=>{
+    newsTrack.scrollLeft=0;
+    updateNewsArrows();
+  };
+  showLatestNews();
+  window.addEventListener('pageshow',showLatestNews);
+  window.addEventListener('load',showLatestNews,{once:true});
+}

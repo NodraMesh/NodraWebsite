@@ -37,6 +37,8 @@
       <a href="#idea">Идея</a>
       <a href="#how-it-works">Как это работает</a>
       <a href="#playground">Playground</a>
+        <a href="#app-guide">App Guide</a>
+      <a href="#app-guide">App Guide</a>
       <a href="#hardware">Оборудование</a>
       <a href="#development">Разработка</a>
     </nav>
@@ -404,6 +406,94 @@
             <button type="button" class="playground-tool" id="mesh-random">Случайная сеть</button>
           </div>
           <p class="playground-status" id="mesh-status" role="status" aria-live="polite">Создаём случайную сеть…</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section app-guide-section" id="app-guide" aria-labelledby="app-guide-title">
+      <div class="wrap">
+        <div class="app-guide-heading">
+          <div>
+            <p class="eyebrow">04 / ПРИЛОЖЕНИЕ</p>
+            <h2 id="app-guide-title">App Guide<span class="blue-text">.</span></h2>
+            <p class="section-intro">Краткое руководство по Nodra: от подготовки устройства до общения с узлами mesh-сети.</p>
+          </div>
+          <p class="app-guide-version">ANDROID / V1.4.3</p>
+        </div>
+
+        <div class="app-guide-setup">
+          <div class="app-guide-setup-intro">
+            <span class="app-guide-step">ПЕРЕД НАЧАЛОМ</span>
+            <h3>Подготовьте устройство.</h3>
+            <p>Nodra использует беспроводные интерфейсы телефона для обнаружения соседних устройств и передачи сообщений. Для работы поблизости подготовьте разрешения Android.</p>
+          </div>
+          <div class="app-guide-requirements">
+            <div><span class="app-guide-requirement-index">01</span><p><strong>Bluetooth — включён</strong><small>Нужен для обнаружения ближайших устройств и соединения.</small></p></div>
+            <div><span class="app-guide-requirement-index">02</span><p><strong>Wi-Fi — включён</strong><small>Оставьте Wi-Fi активным для беспроводного обмена между устройствами.</small></p></div>
+            <div><span class="app-guide-requirement-index">03</span><p><strong>Геолокация — разрешена</strong><small>Включите системную геолокацию и выдайте Nodra запрошенное разрешение. На некоторых версиях Android это требуется для поиска Bluetooth-устройств.</small></p></div>
+            <div><span class="app-guide-requirement-index">04</span><p><strong>Разрешения и уведомления</strong><small>Разрешите доступ к ближайшим устройствам и уведомлениям, когда Android запросит их.</small></p></div>
+          </div>
+          <p class="app-guide-note">Для появления соседей рядом должно быть другое активное устройство с Nodra. Интернет и мобильная сеть не являются основой mesh-обмена; доступность функций зависит от версии Android и выданных разрешений.</p>
+        </div>
+
+        <div class="app-guide-gallery-heading">
+          <div><span class="app-guide-step">ЭКРАНЫ ПРИЛОЖЕНИЯ</span><h3>Знакомство с интерфейсом.</h3></div>
+          <p>Листайте вправо, чтобы посмотреть все разделы.</p>
+        </div>
+
+        <div class="app-guide-track" role="region" aria-label="Экраны приложения Nodra" tabindex="0">
+          <article class="app-guide-screen">
+            <div class="app-guide-screen-meta"><span>01 / HOME</span><span>Главная</span></div>
+            <div class="app-guide-image-wrap">
+              <img src="./app-guide/home.webp" alt="Главный экран приложения Nodra" loading="lazy">
+              <span class="app-guide-pin pin-home-1">1</span><span class="app-guide-pin pin-home-2">2</span><span class="app-guide-pin pin-home-3">3</span>
+            </div>
+            <div class="app-guide-legend">
+              <p><i>1</i><span><strong>Статус mesh-сети</strong>Показывает, что сетевой модуль готов, и количество найденных узлов.</span></p>
+              <p><i>2</i><span><strong>Быстрый доступ</strong>Переход к чатам, списку сети и информации об этом устройстве.</span></p>
+              <p><i>3</i><span><strong>Нижняя навигация</strong>Главная, чаты, радар и настройки.</span></p>
+            </div>
+          </article>
+
+          <article class="app-guide-screen">
+            <div class="app-guide-screen-meta"><span>02 / CHATS</span><span>Чаты</span></div>
+            <div class="app-guide-image-wrap">
+              <img src="./app-guide/chats.webp" alt="Раздел чатов приложения Nodra" loading="lazy">
+              <span class="app-guide-pin pin-chats-1">1</span><span class="app-guide-pin pin-chats-2">2</span><span class="app-guide-pin pin-chats-3">3</span>
+            </div>
+            <div class="app-guide-legend">
+              <p><i>1</i><span><strong>Личные и групповые</strong>Переключение между личными диалогами и группами.</span></p>
+              <p><i>2</i><span><strong>Поиск и меню</strong>Поиск чатов и дополнительные действия раздела.</span></p>
+              <p><i>3</i><span><strong>Новый диалог</strong>Кнопка создания нового чата.</span></p>
+            </div>
+          </article>
+
+          <article class="app-guide-screen">
+            <div class="app-guide-screen-meta"><span>03 / RADAR</span><span>Радар</span></div>
+            <div class="app-guide-image-wrap">
+              <img src="./app-guide/radar.webp" alt="Радар mesh-сети Nodra" loading="lazy">
+              <span class="app-guide-pin pin-radar-1">1</span><span class="app-guide-pin pin-radar-2">2</span><span class="app-guide-pin pin-radar-3">3</span>
+            </div>
+            <div class="app-guide-legend">
+              <p><i>1</i><span><strong>Схема сети</strong>Условная визуализация связей между узлами. Она не показывает географическое местоположение.</span></p>
+              <p><i>2</i><span><strong>Счётчики</strong>Количество обнаруженных узлов поблизости и пакетов ретрансляции.</span></p>
+              <p><i>3</i><span><strong>Список узлов</strong>Здесь отображаются обнаруженные устройства поблизости.</span></p>
+            </div>
+          </article>
+
+          <article class="app-guide-screen">
+            <div class="app-guide-screen-meta"><span>04 / SETTINGS</span><span>Настройки</span></div>
+            <div class="app-guide-image-wrap">
+              <img src="./app-guide/settings.webp" alt="Настройки приложения Nodra" loading="lazy">
+              <span class="app-guide-pin pin-settings-1">1</span><span class="app-guide-pin pin-settings-2">2</span><span class="app-guide-pin pin-settings-3">3</span>
+            </div>
+            <div class="app-guide-legend">
+              <p><i>1</i><span><strong>Профиль узла</strong>Ваше имя в сети и уникальный идентификатор устройства.</span></p>
+              <p><i>2</i><span><strong>Параметры сети</strong>Статус соединения, авто-ретрансляция и уведомления.</span></p>
+              <p><i>3</i><span><strong>Интерфейс</strong>Язык, тема оформления и информация о приложении.</span></p>
+            </div>
+          </article>
         </div>
       </div>
     </section>

@@ -392,3 +392,16 @@ body::after{
     margin-top:20px;
   }
 }
+
+
+/* Desktop: separate the App Guide note from the horizontal scrollbar. */
+@media(min-width:721px){
+  .app-guide-track{
+    padding-bottom:30px;
+    margin-bottom:0;
+  }
+  .app-guide-footnote{
+    margin-top:0;
+    padding-top:30px;
+  }
+}

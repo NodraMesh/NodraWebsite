@@ -33,6 +33,7 @@
     <a class="wordmark" href="#" aria-label="Nodra — главная"><img class="brand-mark" src="./logo.svg" alt="Nodra"></a>
     <nav class="desktop-nav" aria-label="Основная навигация">
       <a href="#news">Новости</a>
+      <a href="#app-guide">App Guide</a>
       <a href="#idea">Идея</a>
       <a href="#how-it-works">Как это работает</a>
       <a href="#playground">Playground</a>
@@ -44,6 +45,7 @@
       <summary>Меню <span aria-hidden="true">+</span></summary>
       <nav aria-label="Мобильная навигация">
         <a href="#news">Новости</a>
+      <a href="#app-guide">App Guide</a>
         <a href="#idea">Идея</a>
         <a href="#how-it-works">Как это работает</a>
         <a href="#playground">Playground</a>
@@ -177,6 +179,132 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section app-guide-section" id="app-guide" aria-labelledby="app-guide-title">
+      <div class="wrap">
+        <div class="app-guide-heading">
+          <div>
+            <p class="eyebrow">APP GUIDE / ANDROID</p>
+            <h2 id="app-guide-title">Знакомство с<br><span class="muted-word">приложением.</span></h2>
+          </div>
+          <p class="section-intro">Короткий маршрут по Nodra 1.4.3: подготовьте устройство, изучите основные экраны и начните пользоваться mesh-сетью.</p>
+        </div>
+
+        <div class="app-guide-setup">
+          <div class="app-guide-setup-intro">
+            <p class="guide-kicker">ПЕРЕД НАЧАЛОМ</p>
+            <h3>Подготовьте устройство</h3>
+            <p>Nodra использует Bluetooth и Wi-Fi для обнаружения устройств и передачи сообщений между узлами. Интернет и подключение к Wi-Fi-роутеру для локального обмена не требуются.</p>
+          </div>
+          <div class="app-guide-checks">
+            <article>
+              <span>01</span>
+              <div><h4>Включите Bluetooth и Wi-Fi</h4><p>Активируйте оба модуля в быстрых настройках Android. Подключаться к сети Wi-Fi не нужно.</p></div>
+            </article>
+            <article>
+              <span>02</span>
+              <div><h4>Разрешите доступ</h4><p>Предоставьте Nodra запрошенные разрешения для устройств поблизости и Bluetooth. Включите системную геолокацию и разрешите доступ к местоположению, если этого требует Android.</p></div>
+            </article>
+            <article>
+              <span>03</span>
+              <div><h4>Разрешите уведомления</h4><p>Это необязательно, но поможет не пропускать сообщения. Для фоновой работы не закрывайте приложение принудительно.</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="app-guide-rail-heading">
+          <div><p class="guide-kicker">ЭКРАНЫ ПРИЛОЖЕНИЯ</p><h3>Изучите интерфейс</h3></div>
+          <p>Листайте вправо. На каждом экране отмечены основные элементы.</p>
+        </div>
+
+        <div class="app-guide-track" role="region" aria-label="Экраны приложения Nodra" tabindex="0">
+          <article class="app-guide-card">
+            <div class="app-guide-visual">
+              <img src="./app-guide/home.png" alt="Главный экран приложения Nodra 1.4.3 без системных панелей Android" loading="lazy">
+              <span class="guide-pin" style="--x:50%;--y:54%">1</span>
+              <span class="guide-pin" style="--x:27%;--y:63%">2</span>
+              <span class="guide-pin" style="--x:27%;--y:69%">3</span>
+              <span class="guide-pin" style="--x:48%;--y:75%">4</span>
+              <span class="guide-pin" style="--x:55%;--y:85%">5</span>
+            </div>
+            <div class="app-guide-copy">
+              <p class="guide-kicker">01 / HOME</p>
+              <h4>Главный экран</h4>
+              <ol class="guide-notes">
+                <li><b>1</b><span><strong>Mesh network ready</strong><small>Состояние mesh-сети и число обнаруженных поблизости узлов.</small></span></li>
+                <li><b>2</b><span><strong>Чаты</strong><small>Переход к личным и групповым перепискам. Счётчик показывает сообщения в очереди.</small></span></li>
+                <li><b>3</b><span><strong>Сеть</strong><small>Список обнаруженных устройств поблизости.</small></span></li>
+                <li><b>4</b><span><strong>Это устройство</strong><small>Идентификатор вашего локального узла.</small></span></li>
+                <li><b>5</b><span><strong>Нижняя навигация</strong><small>Быстрый переход между Главной, Чатами, Радаром и Настройками.</small></span></li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="app-guide-card">
+            <div class="app-guide-visual">
+              <img src="./app-guide/chats.png" alt="Экран чатов приложения Nodra 1.4.3 без системных панелей Android" loading="lazy">
+              <span class="guide-pin" style="--x:48%;--y:11%">1</span>
+              <span class="guide-pin" style="--x:79%;--y:5%">2</span>
+              <span class="guide-pin" style="--x:80%;--y:75%">3</span>
+              <span class="guide-pin" style="--x:50%;--y:85%">4</span>
+            </div>
+            <div class="app-guide-copy">
+              <p class="guide-kicker">02 / CHATS</p>
+              <h4>Чаты</h4>
+              <ol class="guide-notes">
+                <li><b>1</b><span><strong>Личные / Группы</strong><small>Переключение между личными диалогами и групповыми чатами.</small></span></li>
+                <li><b>2</b><span><strong>Поиск</strong><small>Поиск по чатам и доступным контактам.</small></span></li>
+                <li><b>3</b><span><strong>Новый диалог</strong><small>Кнопка создания переписки.</small></span></li>
+                <li><b>4</b><span><strong>Нижняя навигация</strong><small>Переход к другим основным разделам приложения.</small></span></li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="app-guide-card">
+            <div class="app-guide-visual">
+              <img src="./app-guide/radar.png" alt="Экран радара приложения Nodra 1.4.3 без системных панелей Android" loading="lazy">
+              <span class="guide-pin" style="--x:50%;--y:28%">1</span>
+              <span class="guide-pin" style="--x:50%;--y:47%">2</span>
+              <span class="guide-pin" style="--x:43%;--y:55%">3</span>
+              <span class="guide-pin" style="--x:92%;--y:5%">4</span>
+            </div>
+            <div class="app-guide-copy">
+              <p class="guide-kicker">03 / RADAR</p>
+              <h4>Радар</h4>
+              <ol class="guide-notes">
+                <li><b>1</b><span><strong>Схема сети</strong><small>Условная визуализация связей между узлами. Она не показывает ваше местоположение.</small></span></li>
+                <li><b>2</b><span><strong>Статистика</strong><small>Количество узлов поблизости и пакетов ретрансляции.</small></span></li>
+                <li><b>3</b><span><strong>Список узлов</strong><small>Обнаруженные устройства отображаются здесь. Если рядом никого нет, список будет пустым.</small></span></li>
+                <li><b>4</b><span><strong>Меню</strong><small>Дополнительные действия и параметры экрана.</small></span></li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="app-guide-card">
+            <div class="app-guide-visual">
+              <img src="./app-guide/settings.png" alt="Экран настроек приложения Nodra 1.4.3 без системных панелей Android" loading="lazy">
+              <span class="guide-pin" style="--x:50%;--y:20%">1</span>
+              <span class="guide-pin" style="--x:52%;--y:39%">2</span>
+              <span class="guide-pin" style="--x:80%;--y:45%">3</span>
+              <span class="guide-pin" style="--x:52%;--y:54%">4</span>
+              <span class="guide-pin" style="--x:50%;--y:78%">5</span>
+            </div>
+            <div class="app-guide-copy">
+              <p class="guide-kicker">04 / SETTINGS</p>
+              <h4>Настройки</h4>
+              <ol class="guide-notes">
+                <li><b>1</b><span><strong>Профиль узла</strong><small>Имя и идентификатор вашего устройства в сети.</small></span></li>
+                <li><b>2</b><span><strong>Состояние сети</strong><small>Текущий статус подключения и авто-ретрансляции.</small></span></li>
+                <li><b>3</b><span><strong>Уведомления</strong><small>Включение и отключение уведомлений о сообщениях.</small></span></li>
+                <li><b>4</b><span><strong>Верификация основателя</strong><small>Статус специальной проверки профиля.</small></span></li>
+                <li><b>5</b><span><strong>Интерфейс</strong><small>Выбор языка и темы, информация о приложении.</small></span></li>
+              </ol>
+            </div>
+          </article>
+        </div>
+        <p class="app-guide-footnote">Важно: для обнаружения других устройств они должны находиться в радиусе прямой связи или быть доступны через промежуточные узлы. Схема радара условная и не отображает географическое положение.</p>
       </div>
     </section>
 

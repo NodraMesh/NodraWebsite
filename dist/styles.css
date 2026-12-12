@@ -413,3 +413,16 @@ body::after{
     transform:translateY(18px);
   }
 }
+
+
+/* Final App Guide desktop spacing: move the note in normal document flow. */
+@media(min-width:721px){
+  .app-guide-footnote{
+    display:block;
+    position:static;
+    margin:42px 0 0 !important;
+    padding:0;
+    transform:none !important;
+    clear:both;
+  }
+}

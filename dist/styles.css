@@ -371,3 +371,58 @@ body::after{
     transform:none;
   }
 }
+
+
+/* Keep the App Guide note clearly below the horizontal scrollbar. */
+.app-guide-track{
+  padding-bottom:24px;
+  margin-bottom:0;
+}
+.app-guide-footnote{
+  position:relative;
+  margin-top:22px;
+  clear:both;
+}
+@media(max-width:720px){
+  .app-guide-track{
+    padding-bottom:24px;
+    margin-bottom:0;
+  }
+  .app-guide-footnote{
+    margin-top:20px;
+  }
+}
+
+
+/* Desktop: separate the App Guide note from the horizontal scrollbar. */
+@media(min-width:721px){
+  .app-guide-track{
+    padding-bottom:30px;
+    margin-bottom:0;
+  }
+  .app-guide-footnote{
+    margin-top:0;
+    padding-top:30px;
+  }
+}
+
+
+/* Move the App Guide note itself down on desktop; keep the scrollbar in place. */
+@media(min-width:721px){
+  .app-guide-footnote{
+    transform:translateY(18px);
+  }
+}
+
+
+/* Final App Guide desktop spacing: move the note in normal document flow. */
+@media(min-width:721px){
+  .app-guide-footnote{
+    display:block;
+    position:static;
+    margin:42px 0 0 !important;
+    padding:0;
+    transform:none !important;
+    clear:both;
+  }
+}

@@ -371,3 +371,24 @@ body::after{
     transform:none;
   }
 }
+
+
+/* Keep the App Guide note clearly below the horizontal scrollbar. */
+.app-guide-track{
+  padding-bottom:24px;
+  margin-bottom:0;
+}
+.app-guide-footnote{
+  position:relative;
+  margin-top:22px;
+  clear:both;
+}
+@media(max-width:720px){
+  .app-guide-track{
+    padding-bottom:24px;
+    margin-bottom:0;
+  }
+  .app-guide-footnote{
+    margin-top:20px;
+  }
+}

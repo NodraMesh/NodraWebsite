@@ -151,3 +151,223 @@
  .app-guide-card{flex-basis:450px;grid-template-columns:190px minmax(215px,1fr);gap:12px;padding:11px}
 }
 @media(prefers-reduced-motion:reduce){.app-guide-track{scroll-behavior:auto}}
+
+
+/* Nodra visual refinement: restrained glass surfaces and ambient depth. */
+body{
+  background:#070709;
+  isolation:isolate;
+}
+body::before,
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+body::before{
+  z-index:-2;
+  background:
+    radial-gradient(720px 500px at 12% 12%,rgba(255,255,255,.085),transparent 68%),
+    radial-gradient(620px 620px at 88% 42%,rgba(150,185,225,.075),transparent 68%),
+    radial-gradient(760px 480px at 48% 100%,rgba(120,165,205,.055),transparent 70%);
+}
+body::after{
+  z-index:-1;
+  background-image:
+    linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 8%,transparent 76%);
+  mask-image:radial-gradient(ellipse at 50% 30%,#000 8%,transparent 76%);
+}
+
+/* Let the ambient background remain visible between sections. */
+.news-section,
+.app-guide-section,
+.dark-section,
+.how-section,
+.playground-section,
+.hardware-section,
+.hardware-pause-section,
+.development-section{
+  background-color:transparent;
+  background-image:none;
+}
+.section{
+  border-top-color:rgba(255,255,255,.065);
+}
+
+/* Shared glass treatment. The pseudo-elements stay behind content. */
+.feature,
+.steps-grid article,
+.status-panel,
+.news-card:not(.news-card--featured),
+.app-guide-setup,
+.app-guide-card,
+.hardware-range-callout,
+.playground-shell,
+.playground-legend{
+  position:relative;
+  isolation:isolate;
+  border:1px solid transparent;
+  border-radius:20px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.012) 42%,rgba(255,255,255,.028)),
+    rgba(10,11,14,.58);
+  -webkit-backdrop-filter:blur(14px) saturate(135%);
+  backdrop-filter:blur(14px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.13),
+    inset 0 -1px 0 rgba(0,0,0,.62),
+    0 2px 5px rgba(0,0,0,.32),
+    0 24px 58px -30px rgba(0,0,0,.92);
+}
+.feature::before,
+.steps-grid article::before,
+.status-panel::before,
+.news-card:not(.news-card--featured)::before,
+.app-guide-setup::before,
+.app-guide-card::before,
+.hardware-range-callout::before,
+.playground-shell::before,
+.playground-legend::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .28s ease;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.105),transparent 48%);
+}
+.feature::after,
+.steps-grid article::after,
+.status-panel::after,
+.news-card:not(.news-card--featured)::after,
+.app-guide-setup::after,
+.app-guide-card::after,
+.hardware-range-callout::after,
+.playground-shell::after,
+.playground-legend::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  padding:1px;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(155deg,rgba(255,255,255,.34),rgba(255,255,255,.055) 34%,rgba(255,255,255,.035) 72%,rgba(190,215,240,.16));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+}
+.feature:hover::before,
+.steps-grid article:hover::before,
+.status-panel:hover::before,
+.news-card:not(.news-card--featured):hover::before,
+.app-guide-setup:hover::before,
+.app-guide-card:hover::before,
+.hardware-range-callout:hover::before,
+.playground-shell:hover::before,
+.playground-legend:hover::before{
+  opacity:1;
+}
+.feature,
+.steps-grid article,
+.news-card:not(.news-card--featured),
+.app-guide-card{
+  transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s ease;
+}
+.feature:hover,
+.steps-grid article:hover,
+.news-card:not(.news-card--featured):hover,
+.app-guide-card:hover{
+  transform:translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    0 28px 64px -30px rgba(0,0,0,.96);
+}
+
+/* Restore subtle structure inside the glass panels. */
+.app-guide-checks article,
+.status-panel dl>div,
+.hardware-order-fields>div{
+  border-color:rgba(255,255,255,.085);
+}
+.app-guide-visual{
+  border-color:rgba(255,255,255,.11);
+  box-shadow:0 12px 30px -14px #000;
+}
+.hero-features{
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012)),rgba(9,10,13,.46);
+  -webkit-backdrop-filter:blur(14px) saturate(135%);
+  backdrop-filter:blur(14px) saturate(135%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 22px 50px -30px #000;
+}
+.hero-features>div{border-color:rgba(255,255,255,.075)}
+.news-arrow,
+.header-action{
+  background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.018));
+  border-color:rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+}
+.news-arrow:hover:not(:disabled){
+  background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.035));
+}
+.download-options,
+.mobile-menu nav{
+  background:rgba(10,11,14,.78);
+  border-color:rgba(255,255,255,.13);
+  -webkit-backdrop-filter:blur(20px) saturate(140%);
+  backdrop-filter:blur(20px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 24px 60px rgba(0,0,0,.72);
+}
+.button-ivory{
+  background:linear-gradient(180deg,#fff,#d8d8d8);
+  box-shadow:inset 0 1px 0 #fff,0 10px 34px -12px rgba(255,255,255,.34);
+}
+.app-guide-track{
+  padding-top:16px;
+  padding-bottom:40px;
+  margin-top:-12px;
+  margin-bottom:-26px;
+}
+.news-track{
+  padding-top:16px;
+  padding-bottom:42px;
+  margin-top:-12px;
+  margin-bottom:-30px;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .feature,.steps-grid article,.status-panel,.news-card:not(.news-card--featured),
+  .app-guide-setup,.app-guide-card,.hardware-range-callout,.playground-shell,.playground-legend{
+    background:rgba(14,15,19,.94);
+  }
+}
+@media(max-width:720px){
+  .feature,.steps-grid article,.status-panel,.news-card:not(.news-card--featured),
+  .app-guide-setup,.app-guide-card,.hardware-range-callout,.playground-shell,.playground-legend{
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+  }
+  .app-guide-track{padding-bottom:30px;margin-bottom:-18px}
+  .news-track{padding-bottom:30px;margin-bottom:-18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .feature,.steps-grid article,.news-card:not(.news-card--featured),.app-guide-card,
+  .feature::before,.steps-grid article::before,.status-panel::before,
+  .news-card::before,.app-guide-setup::before,.app-guide-card::before,
+  .hardware-range-callout::before,.playground-shell::before,.playground-legend::before{
+    transition:none;
+  }
+  .feature:hover,.steps-grid article:hover,.news-card:not(.news-card--featured):hover,.app-guide-card:hover{
+    transform:none;
+  }
+}

@@ -76,3 +76,27 @@ if(newsTrack){
   window.addEventListener('pageshow',showLatestNews);
   window.addEventListener('load',showLatestNews,{once:true});
 }
+
+
+// Glass highlight follows the pointer on devices with a fine hover pointer.
+(() => {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const selector = [
+    '.feature',
+    '.steps-grid article',
+    '.status-panel',
+    '.news-card:not(.news-card--featured)',
+    '.app-guide-setup',
+    '.app-guide-card',
+    '.hardware-range-callout',
+    '.playground-shell',
+    '.playground-legend'
+  ].join(',');
+  document.querySelectorAll(selector).forEach((panel) => {
+    panel.addEventListener('pointermove', (event) => {
+      const rect = panel.getBoundingClientRect();
+      panel.style.setProperty('--mx', (event.clientX - rect.left) + 'px');
+      panel.style.setProperty('--my', (event.clientY - rect.top) + 'px');
+    }, { passive: true });
+  });
+})();

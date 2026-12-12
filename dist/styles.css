@@ -405,3 +405,11 @@ body::after{
     padding-top:30px;
   }
 }
+
+
+/* Move the App Guide note itself down on desktop; keep the scrollbar in place. */
+@media(min-width:721px){
+  .app-guide-footnote{
+    transform:translateY(18px);
+  }
+}

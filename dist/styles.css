@@ -151,3 +151,43 @@
  .app-guide-card{flex-basis:450px;grid-template-columns:190px minmax(215px,1fr);gap:12px;padding:11px}
 }
 @media(prefers-reduced-motion:reduce){.app-guide-track{scroll-behavior:auto}}
+
+
+/* App Guide */
+.app-guide-section{background:#080808}
+.app-guide-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:38px}
+.app-guide-heading h2{margin-top:18px}
+.app-guide-heading .section-intro{margin-top:15px}
+.app-guide-version,.app-guide-step{font:10px/1.6 var(--font-mono);letter-spacing:.13em;color:#818181}
+.app-guide-version{padding:9px 12px;border:1px solid #333;border-radius:6px;white-space:nowrap}
+.app-guide-setup{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;padding:30px;border:1px solid #303030;border-radius:12px;background:#0d0d0d}
+.app-guide-setup-intro h3,.app-guide-gallery-heading h3{margin-top:12px;font-size:clamp(24px,2.4vw,32px);font-weight:600;letter-spacing:-.04em}
+.app-guide-setup-intro>p{max-width:390px;margin-top:14px;color:#969696;font-size:14px;line-height:1.75}
+.app-guide-requirements{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.app-guide-requirements>div{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid #292929}
+.app-guide-requirement-index{flex:none;color:#858585;font:11px var(--font-mono);padding-top:2px}
+.app-guide-requirements p{display:flex;flex-direction:column;gap:5px}
+.app-guide-requirements strong{font-size:13px;font-weight:600}
+.app-guide-requirements small{color:#8f8f8f;font-size:11.5px;line-height:1.55}
+.app-guide-note{grid-column:1/-1;margin-top:0;padding-top:14px;color:#777;font-size:11px;line-height:1.65}
+.app-guide-gallery-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:58px 0 22px}
+.app-guide-gallery-heading>p{color:#858585;font-size:12px}
+.app-guide-track{display:flex;gap:18px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#555 transparent;padding:4px 2px 16px}
+.app-guide-track:focus-visible{outline:2px solid #ddd;outline-offset:4px}
+.app-guide-screen{display:flex;flex:0 0 clamp(270px,24vw,310px);flex-direction:column;min-width:0;scroll-snap-align:start}
+.app-guide-screen-meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;color:#999;font:10px var(--font-mono);letter-spacing:.08em}
+.app-guide-screen-meta span:last-child{color:#ddd;font-family:Manrope,sans-serif;letter-spacing:0}
+.app-guide-image-wrap{position:relative;overflow:hidden;border:1px solid #303030;border-radius:11px;background:#050505;aspect-ratio:800/1645}
+.app-guide-image-wrap>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.app-guide-pin{position:absolute;display:grid;place-items:center;width:25px;height:25px;border:1px solid #fff;border-radius:50%;background:#0b0b0bee;color:#fff;font:11px var(--font-mono);box-shadow:0 2px 14px #000b}
+.pin-home-1{left:10%;top:56%}.pin-home-2{left:11%;top:72%}.pin-home-3{left:82%;top:91%}
+.pin-chats-1{left:50%;top:14%}.pin-chats-2{left:87%;top:7%}.pin-chats-3{left:82%;top:82%}
+.pin-radar-1{left:46%;top:44%}.pin-radar-2{left:49%;top:68%}.pin-radar-3{left:7%;top:78%}
+.pin-settings-1{left:24%;top:24%}.pin-settings-2{left:9%;top:49%}.pin-settings-3{left:9%;top:78%}
+.app-guide-legend{display:grid;gap:12px;margin-top:16px}
+.app-guide-legend>p{display:grid;grid-template-columns:23px 1fr;gap:10px;align-items:start}
+.app-guide-legend i{display:grid;place-items:center;width:21px;height:21px;border:1px solid #555;border-radius:50%;color:#ddd;font:10px var(--font-mono);font-style:normal}
+.app-guide-legend p>span{display:flex;flex-direction:column;gap:3px;color:#8f8f8f;font-size:11px;line-height:1.5}
+.app-guide-legend strong{color:#e5e5e5;font-size:12px;font-weight:600}
+@media(max-width:800px){.app-guide-setup{grid-template-columns:1fr;gap:20px}.app-guide-setup-intro>p{max-width:650px}.app-guide-note{grid-column:auto}.app-guide-screen{flex-basis:clamp(285px,48vw,340px)}}
+@media(max-width:540px){.app-guide-heading{align-items:flex-start;flex-direction:column;gap:16px;margin-bottom:26px}.app-guide-version{align-self:flex-start}.app-guide-setup{padding:21px;gap:16px}.app-guide-requirements{grid-template-columns:1fr}.app-guide-requirements>div{padding:11px 0}.app-guide-note{padding-top:8px}.app-guide-gallery-heading{align-items:flex-start;flex-direction:column;gap:8px;margin-top:40px}.app-guide-screen{flex-basis:82vw}.app-guide-track{gap:14px}}

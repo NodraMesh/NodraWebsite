@@ -115,7 +115,7 @@
 .app-guide-rail-heading>p{max-width:300px;color:#828282;font-size:12px;line-height:1.6;text-align:right}
 .app-guide-track{display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:2px;padding:3px 2px 14px;scrollbar-color:#555 #171717;scrollbar-width:thin}
 .app-guide-track:focus-visible{outline:2px solid #777;outline-offset:4px}
-.app-guide-card{display:grid;grid-template-columns:220px minmax(230px,1fr);align-items:center;gap:23px;flex:0 0 510px;min-width:0;padding:19px;border:1px solid #343434;border-radius:12px;background:#0e0e0e;scroll-snap-align:start}
+.app-guide-card{display:grid;grid-template-columns:270px minmax(230px,1fr);align-items:center;gap:23px;flex:0 0 560px;min-width:0;padding:19px;border:1px solid #343434;border-radius:12px;background:#0e0e0e;scroll-snap-align:start}
 .app-guide-visual{position:relative;min-width:0;overflow:hidden;border:1px solid #292929;border-radius:8px;background:#050505;line-height:0}
 .app-guide-visual img{display:block;width:100%;height:auto;object-fit:contain}
 .guide-pin{position:absolute;left:var(--x);top:var(--y);display:grid;place-items:center;width:22px;height:22px;border:2px solid #0a0a0a;border-radius:50%;background:#ffc83d;color:#090909;box-shadow:0 0 0 2px #ffc83d80;font:700 11px/1 Manrope,sans-serif;transform:translate(-50%,-50%);z-index:2}
@@ -138,7 +138,7 @@
  .app-guide-rail-heading{align-items:flex-start;flex-direction:column;gap:8px;margin-top:40px}
  .app-guide-rail-heading>p{text-align:left}
  .app-guide-track{margin-right:-17px;padding-right:17px}
- .app-guide-card{flex-basis:470px;grid-template-columns:205px minmax(220px,1fr);gap:15px;padding:13px}
+ .app-guide-card{flex-basis:515px;grid-template-columns:240px minmax(220px,1fr);gap:15px;padding:13px}
  .app-guide-copy h4{font-size:22px;margin-bottom:12px}
  .guide-notes{gap:9px}
  .guide-notes li{grid-template-columns:21px 1fr;gap:7px}

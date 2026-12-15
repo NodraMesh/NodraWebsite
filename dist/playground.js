@@ -72,7 +72,8 @@
       button.style.left=n.x+"%";button.style.top=n.y+"%";
       button.classList.toggle("is-source",n.id===sender.value);
       button.classList.toggle("is-target",n.id===receiver.value);
-      button.classList.toggle("is-current",n.id===packetState?.current);\n      button.classList.toggle("is-disabled",!!n.disabled);
+      button.classList.toggle("is-current",n.id===packetState?.current);
+      button.classList.toggle("is-disabled",!!n.disabled);
     }
     if(packetState&&!animating){
       const n=nodeBy(packetState.current);
@@ -228,7 +229,8 @@
     stage.classList.toggle("is-adding",mode==="add");stage.classList.toggle("is-removing",mode==="remove");stage.classList.toggle("is-disabling",mode==="disable");
     guide.textContent=mode==="add"?"НАЖМИТЕ НА ПУСТОЕ МЕСТО ДЛЯ ДОБАВЛЕНИЯ":mode==="remove"?"НАЖМИТЕ НА РЕТРАНСЛЯТОР ДЛЯ УДАЛЕНИЯ":mode==="disable"?"НАЖМИТЕ НА УЗЕЛ, ЧТОБЫ ОТКЛЮЧИТЬ / ВКЛЮЧИТЬ":"ПЕРЕТАСКИВАЙТЕ УЗЛЫ · МЕНЯЙТЕ МАРШРУТ";
     if(mode==="add")tell("Режим добавления: коснитесь свободного места на схеме.");
-    if(mode==="remove")tell("Режим удаления: выберите промежуточный узел.");\n    if(mode==="disable")tell("Режим сбоя: отключайте узлы и наблюдайте, как меняется маршрут.");
+    if(mode==="remove")tell("Режим удаления: выберите промежуточный узел.");
+    if(mode==="disable")tell("Режим сбоя: отключайте узлы и наблюдайте, как меняется маршрут.");
   }
   function randomNetwork(){
     cancelPacket();for(const b of elements.values())b.remove();
@@ -257,7 +259,8 @@
   add.addEventListener("click",()=>setMode("add"));
   remove.addEventListener("click",()=>setMode("remove"));
   random.addEventListener("click",randomNetwork);
-  const shell=stage.closest(".playground-shell")||stage.parentElement;\n  const toolbar=shell.querySelector(".playground-toolbar");
+  const shell=stage.closest(".playground-shell")||stage.parentElement;
+  const toolbar=shell.querySelector(".playground-toolbar");
   if(toolbar){
     const tool=(label,action)=>{const b=document.createElement("button");b.type="button";b.className="playground-tool";b.textContent=label;b.addEventListener("click",action);toolbar.appendChild(b);return b};
     tool("Сбой узла",()=>setMode("disable"));
@@ -274,8 +277,8 @@
   const statusBox=shell.querySelector(".playground-status");
   if(statusBox){const log=document.createElement("ol");log.className="playground-event-log";log.setAttribute("aria-label","Журнал событий");statusBox.after(log);logList=log;}
   const stopDemo=()=>{interacted=true;if(demoTimer){clearTimeout(demoTimer);demoTimer=null}};
-  stage.addEventListener("pointerdown",stopDemo,{once:true});
-  stage.addEventListener("keydown",stopDemo,{once:true});
+  shell.addEventListener("pointerdown",stopDemo,{once:true});
+  shell.addEventListener("keydown",stopDemo,{once:true});
   send.addEventListener("click",stopDemo,{once:true});
   if("IntersectionObserver" in window){
     const observer=new IntersectionObserver(entries=>{

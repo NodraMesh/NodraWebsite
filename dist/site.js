@@ -66,6 +66,50 @@ if(newsTrack){
   newsTrack.prepend(card);
 }
 
+
+// SubTracking comeback announcement: featured as the first news card.
+if(newsTrack){
+  const style=document.createElement('style');
+  style.textContent=`
+    .news-card--announcement{
+      border-color:rgba(255,200,61,.62)!important;
+      background:linear-gradient(145deg,rgba(255,200,61,.12),rgba(255,255,255,.025) 58%),#0d0d0d!important;
+      box-shadow:inset 0 1px 0 rgba(255,220,130,.12),0 18px 48px -30px rgba(255,200,61,.28);
+    }
+    .news-card--announcement .news-card-meta span{
+      border-color:rgba(255,200,61,.58);color:#ffc83d;
+    }
+    .news-card--announcement .news-card-version{color:#ffc83d}
+    .news-card--announcement h3{
+      max-width:390px;font-size:clamp(29px,3vw,40px);font-weight:800;line-height:1.04;letter-spacing:-.055em;color:#fff;
+    }
+    .news-card--announcement .news-card-content>p:last-of-type{color:#c3c3c3}
+    .news-card--announcement .news-card-link{
+      display:inline-flex;align-items:center;gap:9px;align-self:flex-start;margin-top:22px;
+      padding:11px 15px;border:1px solid rgba(255,200,61,.58);border-radius:7px;
+      color:#ffc83d;font-size:13px;font-weight:750;text-decoration:none;
+      transition:background .2s ease,color .2s ease;
+    }
+    .news-card--announcement .news-card-link:hover{background:#ffc83d;color:#090909}
+    @media(max-width:540px){
+      .news-card--announcement h3{font-size:clamp(27px,7vw,34px)}
+      .news-card--announcement .news-card-link{margin-top:16px}
+    }`;
+  document.head.append(style);
+  const card=document.createElement('article');
+  card.className='news-card news-card--announcement';
+  card.setAttribute('aria-labelledby','news-subtracking-title');
+  card.innerHTML=`
+    <div class="news-card-meta"><time datetime="2026-12-16">16 декабря 2026</time><span>ВАЖНОЕ ОБЪЯВЛЕНИЕ</span></div>
+    <div class="news-card-content">
+      <p class="news-card-version">SUBTRACK / COMEBACK</p>
+      <h3 id="news-subtracking-title">SUBTRACKING ВОЗВРАЩАЕТСЯ.</h3>
+      <p>Мы возобновляем развитие SubTracking — Telegram Mini App для учёта и контроля подписок. Проект возвращается с новым этапом развития в экосистеме NodraTech.</p>
+      <a class="news-card-link" href="https://t.me/SubTracking_app" target="_blank" rel="noopener noreferrer">ОТКРЫТЬ МИНИ-ПРИЛОЖЕНИЕ <span aria-hidden="true">↗</span></a>
+    </div>`;
+  newsTrack.prepend(card);
+}
+
 // Always open the news carousel at its newest item.
 if(newsTrack){
   const showLatestNews=()=>{

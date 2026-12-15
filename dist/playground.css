@@ -237,3 +237,15 @@
 .playground-lesson strong{display:block;font-size:13px;margin-bottom:7px}
 .playground-lesson p{margin:0;color:#aebbd2;font-size:12px;line-height:1.65}
 .playground-lesson button{margin-top:10px;padding:6px 10px;border:1px solid #52658a;border-radius:6px;background:transparent;color:#dce5f8;font-size:11px;cursor:pointer}
+
+
+/* Mesh Playground phase 2: preserve the glass look with a lighter mobile render path. */
+.playground-links line.is-route{filter:none}
+@media(max-width:720px),(pointer:coarse){
+ .playground-node{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 3px rgba(180,155,248,.07),0 5px 12px rgba(0,0,0,.42);transition:none}
+ .playground-node:hover,.playground-node:focus-visible,.playground-node.is-dragging{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 5px rgba(255,255,255,.06),0 7px 16px rgba(0,0,0,.5)}
+ .playground-packet{box-shadow:0 0 8px rgba(168,231,255,.55)}
+ .playground-packet.is-waiting{animation:none}
+ .playground-visual::before{opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){.playground-node,.playground-packet,.playground-tool{transition:none!important;animation:none!important}}

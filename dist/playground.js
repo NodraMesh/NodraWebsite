@@ -257,7 +257,7 @@
   add.addEventListener("click",()=>setMode("add"));
   remove.addEventListener("click",()=>setMode("remove"));
   random.addEventListener("click",randomNetwork);
-  const toolbar=stage.parentElement.querySelector(".playground-toolbar");
+  const shell=stage.closest(".playground-shell")||stage.parentElement;\n  const toolbar=shell.querySelector(".playground-toolbar");
   if(toolbar){
     const tool=(label,action)=>{const b=document.createElement("button");b.type="button";b.className="playground-tool";b.textContent=label;b.addEventListener("click",action);toolbar.appendChild(b);return b};
     tool("Сбой узла",()=>setMode("disable"));
@@ -265,13 +265,13 @@
     [["hike","Поход"],["city","Город"],["break","Разрыв сети"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;preset.appendChild(o)});
     preset.addEventListener("change",()=>loadPreset(preset.value));toolbar.appendChild(preset);
   }
-  const controls=stage.parentElement.querySelector(".playground-controls");
+  const controls=shell.querySelector(".playground-controls");
   if(controls){
     const wrap=document.createElement("label");wrap.className="playground-range-control";wrap.textContent="Радиус связи";
     const slider=document.createElement("input");slider.type="range";slider.min="70";slider.max="180";slider.value=String(radioRange);slider.setAttribute("aria-label","Радиус связи");
     slider.addEventListener("input",()=>{radioRange=Number(slider.value);render();attemptResume()});wrap.appendChild(slider);controls.appendChild(wrap);
   }
-  const statusBox=stage.parentElement.querySelector(".playground-status");
+  const statusBox=shell.querySelector(".playground-status");
   if(statusBox){const log=document.createElement("ol");log.className="playground-event-log";log.setAttribute("aria-label","Журнал событий");statusBox.after(log);logList=log;}
   const stopDemo=()=>{interacted=true;if(demoTimer){clearTimeout(demoTimer);demoTimer=null}};
   stage.addEventListener("pointerdown",stopDemo,{once:true});

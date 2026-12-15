@@ -86,7 +86,7 @@
     svg.replaceChildren(fragment);
     for(const n of nodes){
       const button=elements.get(n.id);
-      button.style.setProperty("--node-x",n.x+"%");button.style.setProperty("--node-y",n.y+"%");
+      const p=pos(n);button.style.left=p.x/width()*100+"%";button.style.top=p.y/height()*100+"%";
       button.classList.toggle("is-source",n.id===sender.value);
       button.classList.toggle("is-target",n.id===receiver.value);
       button.classList.toggle("is-current",n.id===packetState?.current);

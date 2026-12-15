@@ -215,3 +215,16 @@
 @media(prefers-reduced-motion:reduce){
   .playground-node,.playground-tool{transition:none}
 }
+
+
+/* Learning controls and event log. */
+.playground-node.is-disabled{opacity:.35;border-style:dashed}
+.playground-visual.is-disabling .playground-node{cursor:pointer}
+.playground-preset{min-height:39px;padding:8px 30px 8px 12px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:#151515;color:#eee;font:600 11px var(--font-sans)}
+.playground-range-control{display:flex;align-items:center;gap:10px;flex:1 1 180px;color:#bfc3cc;font-size:11px}
+.playground-range-control input{width:100%;accent-color:#dce8f6}
+.playground-event-log{display:grid;gap:6px;margin:0;padding:0 20px 16px;list-style:none;color:#969eac;font:10px/1.5 var(--font-mono)}
+.playground-event-log li{padding-left:10px;border-left:1px solid rgba(255,255,255,.16)}
+@media(max-width:600px){.playground-event-log{padding-inline:14px}.playground-range-control{flex-basis:100%}}
+
+.is-paused *,.is-paused *::before,.is-paused *::after{animation-play-state:paused!important}

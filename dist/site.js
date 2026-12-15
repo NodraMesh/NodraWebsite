@@ -100,3 +100,14 @@ if(newsTrack){
     }, { passive: true });
   });
 })();
+
+
+/* Pause decorative SVG CSS animations while their diagrams are off-screen. */
+(() => {
+  const diagrams=document.querySelectorAll('.neon-map svg,.hardware-pause-visual svg');
+  if(!diagrams.length||!('IntersectionObserver' in window))return;
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries) entry.target.classList.toggle('is-paused',!entry.isIntersecting);
+  },{rootMargin:'120px'});
+  diagrams.forEach(svg=>observer.observe(svg));
+})();

@@ -426,3 +426,13 @@ body::after{
     clear:both;
   }
 }
+
+
+/* Performance safeguards: preserve the glass surfaces, reduce expensive detail on small cards. */
+.feature,.steps-grid article,.news-card:not(.news-card--featured),.app-guide-card,.hardware-range-callout{
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.playground-links line.is-route{filter:none}
+.playground-node.is-dragging{will-change:transform}
+@media(prefers-reduced-motion:reduce){.playground-packet.is-waiting{animation:none}}

@@ -15,17 +15,18 @@
   const rand=(a,b)=>a+Math.random()*(b-a);
   const nodeBy=id=>nodes.find(n=>n.id===id);
   const width=()=>Math.max(1,stage.clientWidth), height=()=>Math.max(1,stage.clientHeight);
-  const range=()=>Math.min(radioRange,Math.min(width(),height())*.31);
+  const range=()=>radioRange*Math.min(width(),height())/400;
   const pos=n=>{const u=Math.min(width(),height());return{x:width()/2+(n.x-50)/100*u,y:height()/2+(n.y-50)/100*u}};
   const dist=(a,b)=>{const p=pos(a),q=pos(b);return Math.hypot(p.x-q.x,p.y-q.y)};
   const crossesObstacle=(a,b)=>{
     if(!obstacles.length)return false;
     const p=pos(a),q=pos(b);
     return obstacles.some(o=>{
+      const u=Math.min(width(),height()),ox=width()/2+(o.x-50)/100*u,oy=height()/2+(o.y-50)/100*u,or=o.r*u/400;
       const dx=q.x-p.x,dy=q.y-p.y;
       const length=dx*dx+dy*dy||1;
-      const t=clamp(((o.x-p.x)*dx+(o.y-p.y)*dy)/length,0,1);
-      return Math.hypot(p.x+dx*t-o.x,p.y+dy*t-o.y)<o.r;
+      const t=clamp(((ox-p.x)*dx+(oy-p.y)*dy)/length,0,1);
+      return Math.hypot(p.x+dx*t-ox,p.y+dy*t-oy)<or;
     });
   };
   const connected=(a,b)=>!!a&&!!b&&!a.disabled&&!b.disabled&&dist(a,b)<=range()&&!crossesObstacle(a,b);
@@ -52,13 +53,13 @@
   }
   let logList=null;
   function tell(message,state="idle"){status.textContent=message;status.dataset.state=state;logEvent(message)}
-  function positionPacket(x,y){packet.style.left=x+"%";packet.style.top=y+"%"}
+  function positionPacket(x,y){const u=Math.min(width(),height());packet.style.left=(width()/2+(x-50)/100*u)/width()*100+"%";packet.style.top=(height()/2+(y-50)/100*u)/height()*100+"%"}
   function drawNow(){
     drawing=false;
     const fragment=document.createDocumentFragment(),r=range();
     for(const o of obstacles){
-      const zone=document.createElementNS(SVG,"circle");
-      zone.setAttribute("cx",o.x);zone.setAttribute("cy",o.y);zone.setAttribute("r",o.r);
+      const zone=document.createElementNS(SVG,"circle"),u=Math.min(width(),height());
+      zone.setAttribute("cx",width()/2+(o.x-50)/100*u);zone.setAttribute("cy",height()/2+(o.y-50)/100*u);zone.setAttribute("r",o.r*u/400);
       zone.setAttribute("class","mesh-obstacle");fragment.appendChild(zone);
     }
     const selected=packetState?packetState.current:sender.value;
@@ -85,7 +86,7 @@
     svg.replaceChildren(fragment);
     for(const n of nodes){
       const button=elements.get(n.id);
-      button.style.setProperty("--node-x",n.x);button.style.setProperty("--node-y",n.y);
+      button.style.setProperty("--node-x",n.x+"%");button.style.setProperty("--node-y",n.y+"%");
       button.classList.toggle("is-source",n.id===sender.value);
       button.classList.toggle("is-target",n.id===receiver.value);
       button.classList.toggle("is-current",n.id===packetState?.current);
@@ -339,7 +340,7 @@
     [["hike","Поход"],["city","Город"],["break","Разрыв сети"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;preset.appendChild(o)});
     preset.addEventListener("change",()=>loadPreset(preset.value));toolbar.appendChild(preset);
     tool("Вышка / Mesh",()=>showLesson("tower"));
-    tool("Препятствия",()=>{obstacles=obstacles.length?[]:[{x:width()*.5,y:height()*.5,r:58}];scenario="obstacles";tell(obstacles.length?"Условная зона помех включена. Это визуальная модель нестабильной связи, а не физическая функция протокола.":"Условная зона помех отключена.");render()});
+    tool("Препятствия",()=>{obstacles=obstacles.length?[]:[{x:50,y:50,r:66}];scenario="obstacles";tell(obstacles.length?"Условная зона помех включена. Это визуальная модель нестабильной связи, а не физическая функция протокола.":"Условная зона помех отключена.");render()});
     tool("Как работает Store & Forward",()=>{showLesson("courier");tell("Отключите промежуточный узел во время передачи, затем восстановите его и проследите за очередью пакета.")});
     tool("Как работает шифрование",()=>showLesson("crypto"));
   }

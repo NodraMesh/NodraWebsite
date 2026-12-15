@@ -9,6 +9,7 @@
   const status=el("mesh-status"), count=el("mesh-count"), stats=el("mesh-stats"), guide=el("mesh-guide");
   const SVG="http://www.w3.org/2000/svg", MAX=16;
   let nodes=[], elements=new Map(), index=2, mode="drag", packetState=null, radioRange=138, eventLog=[], interacted=false, demoTimer=null;
+  let scenario="custom", obstacles=[], towerMode=false, courierMode=false;
   let revision=0, animating=false, drawing=false, focused=null;
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
   const rand=(a,b)=>a+Math.random()*(b-a);
@@ -17,7 +18,17 @@
   const range=()=>Math.min(radioRange,Math.min(width(),height())*.31);
   const pos=n=>({x:n.x/100*width(),y:n.y/100*height()});
   const dist=(a,b)=>{const p=pos(a),q=pos(b);return Math.hypot(p.x-q.x,p.y-q.y)};
-  const connected=(a,b)=>!!a&&!!b&&!a.disabled&&!b.disabled&&dist(a,b)<=range();
+  const crossesObstacle=(a,b)=>{
+    if(!obstacles.length)return false;
+    const p=pos(a),q=pos(b);
+    return obstacles.some(o=>{
+      const dx=q.x-p.x,dy=q.y-p.y;
+      const length=dx*dx+dy*dy||1;
+      const t=clamp(((o.x-p.x)*dx+(o.y-p.y)*dy)/length,0,1);
+      return Math.hypot(p.x+dx*t-o.x,p.y+dy*t-o.y)<o.r;
+    });
+  };
+  const connected=(a,b)=>!!a&&!!b&&!a.disabled&&!b.disabled&&dist(a,b)<=range()&&!crossesObstacle(a,b);
   const neighbours=id=>nodes.filter(n=>n.id!==id&&connected(n,nodeBy(id)));
   const edgeKey=(a,b)=>[a,b].sort().join(":");
   function pathBetween(start,end) {
@@ -45,6 +56,11 @@
   function drawNow(){
     drawing=false;
     const fragment=document.createDocumentFragment(),r=range();
+    for(const o of obstacles){
+      const zone=document.createElementNS(SVG,"circle");
+      zone.setAttribute("cx",o.x);zone.setAttribute("cy",o.y);zone.setAttribute("r",o.r);
+      zone.setAttribute("class","mesh-obstacle");fragment.appendChild(zone);
+    }
     const selected=packetState?packetState.current:sender.value;
     const path=pathBetween(selected,receiver.value),highlight=new Set();
     if(path)for(let i=1;i<path.length;i++)highlight.add(edgeKey(path[i-1],path[i]));
@@ -81,6 +97,13 @@
     }
     count.textContent=nodes.length+" "+(nodes.length%10===1&&nodes.length%100!==11?"узел":nodes.length%10>=2&&nodes.length%10<=4&&(nodes.length%100<12||nodes.length%100>14)?"узла":"узлов");
     stats.textContent=edges+" связей · "+(path?"есть маршрут":"нет маршрута");
+    const protocolMeta=shell.querySelector(".playground-protocol-meta");
+    if(protocolMeta){
+      const expired=packetState&&Date.now()-packetState.timestamp>7*24*60*60*1000;
+      const ttl=packetState?Math.max(0,packetState.ttl):20;
+      const hops=packetState?packetState.hops:0;
+      protocolMeta.textContent="TTL "+ttl+"/20 · ретрансляции "+hops+" · "+(expired?"срок хранения истёк":"срок хранения до 7 дней");
+    }
   }
   function render(){
     if(drawing)return;
@@ -108,49 +131,83 @@
   function advance(token){
     if(token!==revision||!packetState||animating||packetState.state==="delivered")return;
     const p=packetState;
-    if(p.current===p.destination){
-      p.state="delivered";send.disabled=false;
-      packet.classList.remove("is-waiting");
-      tell("Доставлено! Переходов: "+p.hops+".","delivered");render();return;
+    if(Date.now()-p.timestamp>7*24*60*60*1000){
+      p.state="expired";send.disabled=false;packet.classList.add("is-waiting");
+      tell("Срок хранения пакета истёк: 7 дней. Ретрансляция прекращена.","waiting");render();return;
     }
-    if(p.hops>=20){
+    if(!p.queue.length){
+      if(p.pending.length){
+        p.state="waiting";send.disabled=false;packet.classList.add("is-waiting");
+        tell("Пакет сохранён в очереди. Ожидание нового соединения для продолжения ретрансляции.","waiting");
+        render();return;
+      }
       p.state="ended";send.disabled=false;
-      tell("Лимит 20 переходов достигнут. Отправьте новый пакет.","waiting");render();return;
+      tell("Доступные узлы обработаны. Если получатель не найден, пакет остаётся в очереди до появления нового соединения.","waiting");
+      packet.classList.add("is-waiting");render();return;
     }
-    const route=pathBetween(p.current,p.destination),destination=nodeBy(p.destination);
-    let next=route?.[1];
-    if(!next){
-      const current=nodeBy(p.current);
-      const candidates=neighbours(p.current).filter(n=>!p.visited.has(n.id)&&dist(n,destination)+1<dist(current,destination));
-      candidates.sort((a,b)=>dist(a,destination)-dist(b,destination));
-      next=candidates[0]?.id;
+    const item=p.queue.shift();
+    p.current=item.id;p.ttl=item.ttl;p.hops=Math.max(p.hops,item.hops);
+    if(item.id===p.destination){
+      p.state="delivered";send.disabled=false;packet.classList.remove("is-waiting");
+      tell("Доставлено! Ретрансляций по выбранной ветви: "+item.hops+".","delivered");render();return;
     }
-    if(!next){
-      p.state="waiting";send.disabled=false;packet.classList.add("is-waiting");
-      tell("Пакет хранится на узле "+p.current+". Нет следующего узла в радиусе связи. Добавьте или переместите ретранслятор.","waiting");
-      render();return;
+    if(item.ttl<=1){
+      advance(token);return;
     }
-    const from=p.current;
-    p.state="moving";animating=true;send.disabled=true;packet.classList.remove("is-waiting");
-    tell("Передача пакета: "+from+" → "+next+". Переход "+(p.hops+1)+" из 20.","moving");
-    render();
-    animate(from,next,token,success=>{
-      if(token!==revision||!packetState)return;
-      animating=false;
-      if(success){p.current=next;p.hops++;p.visited.add(next)}
-      advance(token);
+    const targets=neighbours(item.id).filter(n=>{
+      const key=item.id+"|"+n.id;
+      return !p.visited.has(n.id)&&!p.forwarded.has(key);
     });
+    if(!targets.length){
+      p.pending.push(item);
+      advance(token);return;
+    }
+    let index=0;
+    const broadcastNext=()=>{
+      if(token!==revision||!packetState)return;
+      if(index>=targets.length){p.pending.push(item);advance(token);return;}
+      const target=targets[index++],key=item.id+"|"+target.id;
+      p.forwarded.add(key);
+      p.state="moving";animating=true;send.disabled=true;
+      tell("Ретрансляция "+item.id+" → "+target.id+" · TTL "+(target.id===p.destination?item.ttl:item.ttl-1)+".","moving");
+      render();
+      animate(item.id,target.id,token,success=>{
+        if(token!==revision||!packetState)return;
+        animating=false;
+        if(success&&!p.visited.has(target.id)){
+          p.visited.add(target.id);
+          if(target.id===p.destination){
+            p.state="delivered";send.disabled=false;packet.classList.remove("is-waiting");
+            positionPacket(nodeBy(target.id).x,nodeBy(target.id).y);
+            tell("Доставлено! Узел-получатель принял пакет.","delivered");render();return;
+          }
+          if(item.ttl>1){
+            p.queue.push({id:target.id,ttl:item.ttl-1,hops:item.hops+1});
+          }
+        }else if(!success){
+          p.forwarded.delete(key);
+          p.pending.push(item);
+          p.state="waiting";send.disabled=false;packet.classList.add("is-waiting");
+          tell("Соединение прервалось. Пакет остаётся в очереди узла "+item.id+".","waiting");render();return;
+        }
+        broadcastNext();
+      });
+    };
+    broadcastNext();
   }
   function attemptResume(){
-    if(packetState?.state==="waiting"&&!animating&&packetState.hops<20)advance(revision);
-    else render();
+    if(packetState?.state==="waiting"&&!animating){
+      if(packetState.pending.length){packetState.queue.push(...packetState.pending);packetState.pending=[];}
+      if(packetState.queue.length){packet.classList.remove("is-waiting");advance(revision);return;}
+    }
+    render();
   }
   function start(){
     if(animating)return;
     if(sender.value===receiver.value){tell("Выберите разные узлы для отправки и получения.");return}
     cancelPacket();
     const token=revision;
-    packetState={current:sender.value,destination:receiver.value,hops:0,state:"waiting",visited:new Set([sender.value])};
+    packetState={current:sender.value,destination:receiver.value,hops:0,ttl:20,timestamp:Date.now(),state:"waiting",visited:new Set([sender.value]),forwarded:new Set(),queue:[{id:sender.value,ttl:20,hops:0}],pending:[]};
     packet.hidden=false;
     positionPacket(nodeBy(sender.value).x,nodeBy(sender.value).y);
     render();advance(token);
@@ -267,12 +324,45 @@
     const preset=document.createElement("select");preset.className="playground-preset";preset.setAttribute("aria-label","Учебный сценарий");
     [["hike","Поход"],["city","Город"],["break","Разрыв сети"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;preset.appendChild(o)});
     preset.addEventListener("change",()=>loadPreset(preset.value));toolbar.appendChild(preset);
+    tool("Вышка / Mesh",()=>showLesson("tower"));
+    tool("Препятствия",()=>{obstacles=obstacles.length?[]:[{x:width()*.5,y:height()*.5,r:58}];scenario="obstacles";tell(obstacles.length?"Условная зона помех включена. Это визуальная модель нестабильной связи, а не физическая функция протокола.":"Условная зона помех отключена.");render()});
+    tool("Курьер Store & Forward",()=>{courierMode=!courierMode;showLesson("courier");tell("Пакет остаётся в очереди узла, пока не появится доступный маршрут. Попробуйте отключить ретранслятор, отправить пакет и восстановить связь.")});
+    tool("Шифрование",()=>showLesson("crypto"));
   }
   const controls=shell.querySelector(".playground-controls");
   if(controls){
     const wrap=document.createElement("label");wrap.className="playground-range-control";wrap.textContent="Радиус связи";
     const slider=document.createElement("input");slider.type="range";slider.min="70";slider.max="180";slider.value=String(radioRange);slider.setAttribute("aria-label","Радиус связи");
     slider.addEventListener("input",()=>{radioRange=Number(slider.value);render();attemptResume()});wrap.appendChild(slider);controls.appendChild(wrap);
+  }
+  const meta=document.createElement("p");meta.className="playground-protocol-meta";meta.textContent="TTL 20/20 · переходы 0 · срок хранения до 7 дней";shell.appendChild(meta);
+  const lesson=document.createElement("div");lesson.className="playground-lesson";lesson.hidden=true;shell.appendChild(lesson);
+  function showLesson(kind){
+    lesson.hidden=false;
+    const content={
+      tower:["Сотовая инфраструктура и Mesh","Без мобильного интернета и базовой станции Mesh-узлы продолжают обмениваться данными напрямую и через доступные ретрансляторы. Базовая станция не является узлом Nodra."],
+      courier:["Store & Forward","Узел принимает подписанный зашифрованный пакет и сохраняет его в локальной очереди. При соединении он отправляет пакет всем доступным подключённым узлам; промежуточные узлы сохраняют и повторяют передачу. Дубликаты отсекаются по идентификатору пакета."],
+      crypto:["Зашифрованный конверт","Содержимое шифруется AES-256-GCM. Ключ AES шифруется открытым RSA-ключом получателя. Пакет подписывается RSA/SHA-256 отправителем. Ретрансляторы пересылают шифротекст, не раскрывая сообщение."]
+    }[kind];
+    lesson.replaceChildren();
+    const h=document.createElement("strong");h.textContent=content[0];
+    const p=document.createElement("p");p.textContent=content[1];
+    const close=document.createElement("button");close.type="button";close.textContent="Закрыть";close.addEventListener("click",()=>lesson.hidden=true);
+    lesson.append(h,p,close);
+  }
+  function loadPreset(name){
+    cancelPacket();scenario=name;obstacles=[];towerMode=name==="break";courierMode=false;
+    for(const b of elements.values())b.remove();elements.clear();
+    const layouts={
+      hike:[{id:"A",x:10,y:50},{id:"C",x:34,y:50},{id:"D",x:60,y:50},{id:"B",x:90,y:50}],
+      city:[{id:"A",x:10,y:24},{id:"C",x:34,y:24},{id:"D",x:60,y:24},{id:"E",x:34,y:76},{id:"F",x:60,y:76},{id:"B",x:90,y:50}],
+      break:[{id:"A",x:10,y:50},{id:"C",x:34,y:50,disabled:true},{id:"D",x:60,y:50},{id:"B",x:90,y:50}]
+    };
+    nodes=layouts[name].map(n=>({...n}));index=nodes.length;
+    nodes.forEach(attach);sender.value="A";receiver.value="B";refreshSelects();
+    if(name==="break")nodes[1].disabled=true;
+    mode="drag";setMode("drag");render();
+    tell(name==="break"?"Сценарий разрыва: центральный ретранслятор отключён. Попробуйте найти обходной путь.":"Сценарий загружен. Отправьте пакет и наблюдайте за переходами.");
   }
   const statusBox=shell.querySelector(".playground-status");
   if(statusBox){const log=document.createElement("ol");log.className="playground-event-log";log.setAttribute("aria-label","Журнал событий");statusBox.after(log);logList=log;}

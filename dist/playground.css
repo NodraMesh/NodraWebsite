@@ -228,3 +228,12 @@
 @media(max-width:600px){.playground-event-log{padding-inline:14px}.playground-range-control{flex-basis:100%}}
 
 .is-paused *,.is-paused *::before,.is-paused *::after{animation-play-state:paused!important}
+
+/* Protocol learning panels */
+.mesh-obstacle{fill:#b78a4b18;stroke:#c99b5b;stroke-width:1.5;stroke-dasharray:5 5;pointer-events:none}
+.playground-protocol-meta{margin:0;padding:10px 18px;border-top:1px solid #252f45;color:#9eabc5;font:10px/1.5 var(--font-mono);letter-spacing:.04em}
+.playground-lesson{margin:0 16px 14px;padding:14px 16px;border:1px solid #394765;border-radius:10px;background:#111b2d;color:#dce5f8}
+.playground-lesson[hidden]{display:none}
+.playground-lesson strong{display:block;font-size:13px;margin-bottom:7px}
+.playground-lesson p{margin:0;color:#aebbd2;font-size:12px;line-height:1.65}
+.playground-lesson button{margin-top:10px;padding:6px 10px;border:1px solid #52658a;border-radius:6px;background:transparent;color:#dce5f8;font-size:11px;cursor:pointer}

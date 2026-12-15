@@ -99,7 +99,8 @@
     stats.textContent=edges+" связей · "+(path?"есть маршрут":"нет маршрута");
     const protocolMeta=shell.querySelector(".playground-protocol-meta");
     if(protocolMeta){
-      const expired=packetState&&Date.now()-packetState.timestamp>7*24*60*60*1000;\n      const ttl=packetState?Math.max(0,packetState.ttl):20;
+      const expired=packetState&&Date.now()-packetState.timestamp>7*24*60*60*1000;
+      const ttl=packetState?Math.max(0,packetState.ttl):20;
       const hops=packetState?packetState.hops:0;
       protocolMeta.textContent="TTL "+ttl+"/20 · ретрансляции "+hops+" · "+(expired?"срок хранения истёк":"срок хранения до 7 дней");
     }

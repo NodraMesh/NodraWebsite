@@ -8,16 +8,16 @@
   const add=el("mesh-add"), remove=el("mesh-remove"), random=el("mesh-random");
   const status=el("mesh-status"), count=el("mesh-count"), stats=el("mesh-stats"), guide=el("mesh-guide");
   const SVG="http://www.w3.org/2000/svg", MAX=16;
-  let nodes=[], elements=new Map(), index=2, mode="drag", packetState=null;
+  let nodes=[], elements=new Map(), index=2, mode="drag", packetState=null, radioRange=138, eventLog=[], interacted=false, demoTimer=null;
   let revision=0, animating=false, drawing=false, focused=null;
   const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
   const rand=(a,b)=>a+Math.random()*(b-a);
   const nodeBy=id=>nodes.find(n=>n.id===id);
   const width=()=>Math.max(1,stage.clientWidth), height=()=>Math.max(1,stage.clientHeight);
-  const range=()=>Math.min(138,Math.min(width(),height())*.31);
+  const range=()=>Math.min(radioRange,Math.min(width(),height())*.31);
   const pos=n=>({x:n.x/100*width(),y:n.y/100*height()});
   const dist=(a,b)=>{const p=pos(a),q=pos(b);return Math.hypot(p.x-q.x,p.y-q.y)};
-  const connected=(a,b)=>!!a&&!!b&&dist(a,b)<=range();
+  const connected=(a,b)=>!!a&&!!b&&!a.disabled&&!b.disabled&&dist(a,b)<=range();
   const neighbours=id=>nodes.filter(n=>n.id!==id&&connected(n,nodeBy(id)));
   const edgeKey=(a,b)=>[a,b].sort().join(":");
   function pathBetween(start,end) {
@@ -34,7 +34,13 @@
     }
     return null;
   }
-  function tell(message,state="idle"){status.textContent=message;status.dataset.state=state}
+  function logEvent(message){
+    eventLog.unshift(message);
+    eventLog=eventLog.slice(0,6);
+    if(logList)logList.replaceChildren(...eventLog.map(text=>{const li=document.createElement("li");li.textContent=text;return li}));
+  }
+  let logList=null;
+  function tell(message,state="idle"){status.textContent=message;status.dataset.state=state;logEvent(message)}
   function positionPacket(x,y){packet.style.left=x+"%";packet.style.top=y+"%"}
   function drawNow(){
     drawing=false;
@@ -66,7 +72,7 @@
       button.style.left=n.x+"%";button.style.top=n.y+"%";
       button.classList.toggle("is-source",n.id===sender.value);
       button.classList.toggle("is-target",n.id===receiver.value);
-      button.classList.toggle("is-current",n.id===packetState?.current);
+      button.classList.toggle("is-current",n.id===packetState?.current);\n      button.classList.toggle("is-disabled",!!n.disabled);
     }
     if(packetState&&!animating){
       const n=nodeBy(packetState.current);
@@ -219,10 +225,10 @@
     add.classList.toggle("is-active",mode==="add");
     remove.classList.toggle("is-active",mode==="remove");
     add.setAttribute("aria-pressed",String(mode==="add"));remove.setAttribute("aria-pressed",String(mode==="remove"));
-    stage.classList.toggle("is-adding",mode==="add");stage.classList.toggle("is-removing",mode==="remove");
-    guide.textContent=mode==="add"?"НАЖМИТЕ НА ПУСТОЕ МЕСТО ДЛЯ ДОБАВЛЕНИЯ":mode==="remove"?"НАЖМИТЕ НА РЕТРАНСЛЯТОР ДЛЯ УДАЛЕНИЯ":"ПЕРЕТАСКИВАЙТЕ УЗЛЫ · МЕНЯЙТЕ МАРШРУТ";
+    stage.classList.toggle("is-adding",mode==="add");stage.classList.toggle("is-removing",mode==="remove");stage.classList.toggle("is-disabling",mode==="disable");
+    guide.textContent=mode==="add"?"НАЖМИТЕ НА ПУСТОЕ МЕСТО ДЛЯ ДОБАВЛЕНИЯ":mode==="remove"?"НАЖМИТЕ НА РЕТРАНСЛЯТОР ДЛЯ УДАЛЕНИЯ":mode==="disable"?"НАЖМИТЕ НА УЗЕЛ, ЧТОБЫ ОТКЛЮЧИТЬ / ВКЛЮЧИТЬ":"ПЕРЕТАСКИВАЙТЕ УЗЛЫ · МЕНЯЙТЕ МАРШРУТ";
     if(mode==="add")tell("Режим добавления: коснитесь свободного места на схеме.");
-    if(mode==="remove")tell("Режим удаления: выберите промежуточный узел.");
+    if(mode==="remove")tell("Режим удаления: выберите промежуточный узел.");\n    if(mode==="disable")tell("Режим сбоя: отключайте узлы и наблюдайте, как меняется маршрут.");
   }
   function randomNetwork(){
     cancelPacket();for(const b of elements.values())b.remove();
@@ -251,6 +257,35 @@
   add.addEventListener("click",()=>setMode("add"));
   remove.addEventListener("click",()=>setMode("remove"));
   random.addEventListener("click",randomNetwork);
+  const toolbar=stage.parentElement.querySelector(".playground-toolbar");
+  if(toolbar){
+    const tool=(label,action)=>{const b=document.createElement("button");b.type="button";b.className="playground-tool";b.textContent=label;b.addEventListener("click",action);toolbar.appendChild(b);return b};
+    tool("Сбой узла",()=>setMode("disable"));
+    const preset=document.createElement("select");preset.className="playground-preset";preset.setAttribute("aria-label","Учебный сценарий");
+    [["hike","Поход"],["city","Город"],["break","Разрыв сети"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;preset.appendChild(o)});
+    preset.addEventListener("change",()=>loadPreset(preset.value));toolbar.appendChild(preset);
+  }
+  const controls=stage.parentElement.querySelector(".playground-controls");
+  if(controls){
+    const wrap=document.createElement("label");wrap.className="playground-range-control";wrap.textContent="Радиус связи";
+    const slider=document.createElement("input");slider.type="range";slider.min="70";slider.max="180";slider.value=String(radioRange);slider.setAttribute("aria-label","Радиус связи");
+    slider.addEventListener("input",()=>{radioRange=Number(slider.value);render();attemptResume()});wrap.appendChild(slider);controls.appendChild(wrap);
+  }
+  const statusBox=stage.parentElement.querySelector(".playground-status");
+  if(statusBox){const log=document.createElement("ol");log.className="playground-event-log";log.setAttribute("aria-label","Журнал событий");statusBox.after(log);logList=log;}
+  const stopDemo=()=>{interacted=true;if(demoTimer){clearTimeout(demoTimer);demoTimer=null}};
+  stage.addEventListener("pointerdown",stopDemo,{once:true});
+  stage.addEventListener("keydown",stopDemo,{once:true});
+  send.addEventListener("click",stopDemo,{once:true});
+  if("IntersectionObserver" in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)&&!interacted&&!demoTimer){
+        demoTimer=setTimeout(()=>{if(!interacted){tell("Автодемо: пакет проходит через сеть. Попробуйте переместить узел или отключить ретранслятор.");start()}},700);
+        observer.disconnect();
+      }
+    },{threshold:.35});
+    observer.observe(stage);
+  }
   if("ResizeObserver" in window)new ResizeObserver(render).observe(stage);
   else window.addEventListener("resize",render,{passive:true});
   randomNetwork();

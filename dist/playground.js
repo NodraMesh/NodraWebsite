@@ -16,13 +16,13 @@
   const nodeBy=id=>nodes.find(n=>n.id===id);
   const width=()=>Math.max(1,stage.clientWidth), height=()=>Math.max(1,stage.clientHeight);
   const range=()=>radioRange*Math.min(width(),height())/400;
-  const pos=n=>{const u=Math.min(width(),height());return{x:width()/2+(n.x-50)/100*u,y:height()/2+(n.y-50)/100*u}};
+  const pos=n=>({x:n.x/100*width(),y:n.y/100*height()});
   const dist=(a,b)=>{const p=pos(a),q=pos(b);return Math.hypot(p.x-q.x,p.y-q.y)};
   const crossesObstacle=(a,b)=>{
     if(!obstacles.length)return false;
     const p=pos(a),q=pos(b);
     return obstacles.some(o=>{
-      const u=Math.min(width(),height()),ox=width()/2+(o.x-50)/100*u,oy=height()/2+(o.y-50)/100*u,or=o.r*u/400;
+      const u=Math.min(width(),height()),ox=o.x/100*width(),oy=o.y/100*height(),or=o.r*u/400;
       const dx=q.x-p.x,dy=q.y-p.y;
       const length=dx*dx+dy*dy||1;
       const t=clamp(((ox-p.x)*dx+(oy-p.y)*dy)/length,0,1);
@@ -53,13 +53,13 @@
   }
   let logList=null;
   function tell(message,state="idle"){status.textContent=message;status.dataset.state=state;logEvent(message)}
-  function positionPacket(x,y){const u=Math.min(width(),height());packet.style.left=(width()/2+(x-50)/100*u)/width()*100+"%";packet.style.top=(height()/2+(y-50)/100*u)/height()*100+"%"}
+  function positionPacket(x,y){packet.style.left=x+"%";packet.style.top=y+"%"}
   function drawNow(){
     drawing=false;
     const fragment=document.createDocumentFragment(),r=range();
     for(const o of obstacles){
       const zone=document.createElementNS(SVG,"circle"),u=Math.min(width(),height());
-      zone.setAttribute("cx",width()/2+(o.x-50)/100*u);zone.setAttribute("cy",height()/2+(o.y-50)/100*u);zone.setAttribute("r",o.r*u/400);
+      zone.setAttribute("cx",o.x/100*width());zone.setAttribute("cy",o.y/100*height());zone.setAttribute("r",o.r*u/400);
       zone.setAttribute("class","mesh-obstacle");fragment.appendChild(zone);
     }
     const selected=packetState?packetState.current:sender.value;
@@ -237,9 +237,9 @@
     });
     button.addEventListener("pointermove",ev=>{
       if(pointer!==ev.pointerId)return;
-      const rect=stage.getBoundingClientRect(),u=Math.min(rect.width,rect.height);
-      n.x=clamp(50+(ev.clientX-rect.left-rect.width/2)/u*100,8,92);
-      n.y=clamp(50+(ev.clientY-rect.top-rect.height/2)/u*100,10,90);render();
+      const rect=stage.getBoundingClientRect();
+      n.x=clamp((ev.clientX-rect.left)/rect.width*100,3,97);
+      n.y=clamp((ev.clientY-rect.top)/rect.height*100,5,95);render();
     });
     const end=ev=>{
       if(pointer!==ev.pointerId)return;
@@ -321,8 +321,7 @@
   stage.addEventListener("click",ev=>{
     if(mode!=="add"||ev.target.closest(".playground-node"))return;
     const rect=stage.getBoundingClientRect();
-    const u=Math.min(rect.width,rect.height);
-    addRelay(50+(ev.clientX-rect.left-rect.width/2)/u*100,50+(ev.clientY-rect.top-rect.height/2)/u*100);
+    addRelay((ev.clientX-rect.left)/rect.width*100,(ev.clientY-rect.top)/rect.height*100);
   });
   for(const select of [sender,receiver])select.addEventListener("change",()=>{
     cancelPacket();render();tell("Узлы выбраны. Отправьте новый пакет.");

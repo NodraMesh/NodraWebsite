@@ -99,9 +99,9 @@
     stats.textContent=edges+" связей · "+(path?"есть маршрут":"нет маршрута");
     const protocolMeta=shell.querySelector(".playground-protocol-meta");
     if(protocolMeta){
-      const ttl=packetState?Math.max(0,packetState.ttl):20;
+      const expired=packetState&&Date.now()-packetState.timestamp>7*24*60*60*1000;\n      const ttl=packetState?Math.max(0,packetState.ttl):20;
       const hops=packetState?packetState.hops:0;
-      protocolMeta.textContent="TTL "+ttl+"/20 · переходы "+hops+" · срок хранения до 7 дней";
+      protocolMeta.textContent="TTL "+ttl+"/20 · ретрансляции "+hops+" · "+(expired?"срок хранения истёк":"срок хранения до 7 дней");
     }
   }
   function render(){
@@ -135,9 +135,9 @@
       packet.classList.remove("is-waiting");
       tell("Доставлено! Переходов: "+p.hops+".","delivered");render();return;
     }
-    if(p.hops>=20){
+    if(p.ttl<=0 || p.hops>=20){
       p.state="ended";send.disabled=false;
-      tell("Лимит 20 переходов достигнут. Отправьте новый пакет.","waiting");render();return;
+      tell("TTL исчерпан: пакет больше не ретранслируется. Отправьте новый пакет.","waiting");render();return;
     }
     const route=pathBetween(p.current,p.destination),destination=nodeBy(p.destination);
     let next=route?.[1];
@@ -159,7 +159,7 @@
     animate(from,next,token,success=>{
       if(token!==revision||!packetState)return;
       animating=false;
-      if(success){p.current=next;p.hops++;p.visited.add(next)}
+      if(success){p.current=next;if(next!==p.destination){p.hops++;p.ttl--;}p.visited.add(next)}
       advance(token);
     });
   }
@@ -172,7 +172,7 @@
     if(sender.value===receiver.value){tell("Выберите разные узлы для отправки и получения.");return}
     cancelPacket();
     const token=revision;
-    packetState={current:sender.value,destination:receiver.value,hops:0,state:"waiting",visited:new Set([sender.value])};
+    packetState={current:sender.value,destination:receiver.value,hops:0,ttl:20,timestamp:Date.now(),state:"waiting",visited:new Set([sender.value])};
     packet.hidden=false;
     positionPacket(nodeBy(sender.value).x,nodeBy(sender.value).y);
     render();advance(token);
@@ -291,7 +291,7 @@
     preset.addEventListener("change",()=>loadPreset(preset.value));toolbar.appendChild(preset);
     tool("Вышка / Mesh",()=>showLesson("tower"));
     tool("Препятствия",()=>{obstacles=obstacles.length?[]:[{x:width()*.5,y:height()*.5,r:58}];scenario="obstacles";tell(obstacles.length?"Условная зона помех включена. Это визуальная модель нестабильной связи, а не физическая функция протокола.":"Условная зона помех отключена.");render()});
-    tool("Курьер Store & Forward",()=>{courierMode=!courierMode;showLesson("courier")});
+    tool("Курьер Store & Forward",()=>{courierMode=!courierMode;showLesson("courier");tell("Пакет остаётся в очереди узла, пока не появится доступный маршрут. Попробуйте отключить ретранслятор, отправить пакет и восстановить связь.")});
     tool("Шифрование",()=>showLesson("crypto"));
   }
   const controls=shell.querySelector(".playground-controls");

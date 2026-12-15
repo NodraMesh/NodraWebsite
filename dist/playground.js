@@ -131,49 +131,79 @@
   function advance(token){
     if(token!==revision||!packetState||animating||packetState.state==="delivered")return;
     const p=packetState;
-    if(p.current===p.destination){
-      p.state="delivered";send.disabled=false;
-      packet.classList.remove("is-waiting");
-      tell("Доставлено! Переходов: "+p.hops+".","delivered");render();return;
-    }
-    if(p.ttl<=0 || p.hops>=20){
+    if(!p.queue.length){
+      if(p.pending.length){
+        p.state="waiting";send.disabled=false;packet.classList.add("is-waiting");
+        tell("Пакет сохранён в очереди. Ожидание нового соединения для продолжения ретрансляции.","waiting");
+        render();return;
+      }
       p.state="ended";send.disabled=false;
-      tell("TTL исчерпан: пакет больше не ретранслируется. Отправьте новый пакет.","waiting");render();return;
+      tell("Доступные узлы обработаны. Если получатель не найден, пакет остаётся в очереди до появления нового соединения.","waiting");
+      packet.classList.add("is-waiting");render();return;
     }
-    const route=pathBetween(p.current,p.destination),destination=nodeBy(p.destination);
-    let next=route?.[1];
-    if(!next){
-      const current=nodeBy(p.current);
-      const candidates=neighbours(p.current).filter(n=>!p.visited.has(n.id)&&dist(n,destination)+1<dist(current,destination));
-      candidates.sort((a,b)=>dist(a,destination)-dist(b,destination));
-      next=candidates[0]?.id;
+    const item=p.queue.shift();
+    p.current=item.id;p.ttl=item.ttl;p.hops=Math.max(p.hops,item.hops);
+    if(item.id===p.destination){
+      p.state="delivered";send.disabled=false;packet.classList.remove("is-waiting");
+      tell("Доставлено! Ретрансляций по выбранной ветви: "+item.hops+".","delivered");render();return;
     }
-    if(!next){
-      p.state="waiting";send.disabled=false;packet.classList.add("is-waiting");
-      tell("Пакет хранится на узле "+p.current+". Нет следующего узла в радиусе связи. Добавьте или переместите ретранслятор.","waiting");
-      render();return;
+    if(item.ttl<=1){
+      advance(token);return;
     }
-    const from=p.current;
-    p.state="moving";animating=true;send.disabled=true;packet.classList.remove("is-waiting");
-    tell("Передача пакета: "+from+" → "+next+". Переход "+(p.hops+1)+" из 20.","moving");
-    render();
-    animate(from,next,token,success=>{
-      if(token!==revision||!packetState)return;
-      animating=false;
-      if(success){p.current=next;if(next!==p.destination){p.hops++;p.ttl--;}p.visited.add(next)}
-      advance(token);
+    const targets=neighbours(item.id).filter(n=>{
+      const key=item.id+"|"+n.id;
+      return !p.visited.has(n.id)&&!p.forwarded.has(key);
     });
+    if(!targets.length){
+      p.pending.push(item);
+      advance(token);return;
+    }
+    let index=0;
+    const broadcastNext=()=>{
+      if(token!==revision||!packetState)return;
+      if(index>=targets.length){advance(token);return;}
+      const target=targets[index++],key=item.id+"|"+target.id;
+      p.forwarded.add(key);
+      p.state="moving";animating=true;send.disabled=true;
+      tell("Ретрансляция "+item.id+" → "+target.id+" · TTL "+(target.id===p.destination?item.ttl:item.ttl-1)+".","moving");
+      render();
+      animate(item.id,target.id,token,success=>{
+        if(token!==revision||!packetState)return;
+        animating=false;
+        if(success&&!p.visited.has(target.id)){
+          p.visited.add(target.id);
+          if(target.id===p.destination){
+            p.state="delivered";send.disabled=false;packet.classList.remove("is-waiting");
+            positionPacket(nodeBy(target.id).x,nodeBy(target.id).y);
+            tell("Доставлено! Узел-получатель принял пакет.","delivered");render();return;
+          }
+          if(item.ttl>1){
+            p.queue.push({id:target.id,ttl:item.ttl-1,hops:item.hops+1});
+          }
+        }else if(!success){
+          p.forwarded.delete(key);
+          p.pending.push(item);
+          p.state="waiting";send.disabled=false;packet.classList.add("is-waiting");
+          tell("Соединение прервалось. Пакет остаётся в очереди узла "+item.id+".","waiting");render();return;
+        }
+        broadcastNext();
+      });
+    };
+    broadcastNext();
   }
   function attemptResume(){
-    if(packetState?.state==="waiting"&&!animating&&packetState.hops<20)advance(revision);
-    else render();
+    if(packetState?.state==="waiting"&&!animating){
+      if(packetState.pending.length){packetState.queue.push(...packetState.pending);packetState.pending=[];}
+      if(packetState.queue.length){packet.classList.remove("is-waiting");advance(revision);return;}
+    }
+    render();
   }
   function start(){
     if(animating)return;
     if(sender.value===receiver.value){tell("Выберите разные узлы для отправки и получения.");return}
     cancelPacket();
     const token=revision;
-    packetState={current:sender.value,destination:receiver.value,hops:0,ttl:20,timestamp:Date.now(),state:"waiting",visited:new Set([sender.value])};
+    packetState={current:sender.value,destination:receiver.value,hops:0,ttl:20,timestamp:Date.now(),state:"waiting",visited:new Set([sender.value]),forwarded:new Set(),queue:[{id:sender.value,ttl:20,hops:0}],pending:[]};
     packet.hidden=false;
     positionPacket(nodeBy(sender.value).x,nodeBy(sender.value).y);
     render();advance(token);

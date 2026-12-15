@@ -131,6 +131,10 @@
   function advance(token){
     if(token!==revision||!packetState||animating||packetState.state==="delivered")return;
     const p=packetState;
+    if(Date.now()-p.timestamp>7*24*60*60*1000){
+      p.state="expired";send.disabled=false;packet.classList.add("is-waiting");
+      tell("Срок хранения пакета истёк: 7 дней. Ретрансляция прекращена.","waiting");render();return;
+    }
     if(!p.queue.length){
       if(p.pending.length){
         p.state="waiting";send.disabled=false;packet.classList.add("is-waiting");
@@ -337,7 +341,7 @@
     lesson.hidden=false;
     const content={
       tower:["Сотовая инфраструктура и Mesh","Без мобильного интернета и базовой станции Mesh-узлы продолжают обмениваться данными напрямую и через доступные ретрансляторы. Базовая станция не является узлом Nodra."],
-      courier:["Store & Forward","Узел принимает подписанный зашифрованный пакет и сохраняет его в локальной очереди. Когда появляется соединение с другим узлом, пакет передаётся дальше. Повторные пакеты отсеиваются по идентификатору."],
+      courier:["Store & Forward","Узел принимает подписанный зашифрованный пакет и сохраняет его в локальной очереди. При соединении он отправляет пакет всем доступным подключённым узлам; промежуточные узлы сохраняют и повторяют передачу. Дубликаты отсекаются по идентификатору пакета."],
       crypto:["Зашифрованный конверт","Содержимое шифруется AES-256-GCM. Ключ AES шифруется открытым RSA-ключом получателя. Пакет подписывается RSA/SHA-256 отправителем. Ретрансляторы пересылают шифротекст, не раскрывая сообщение."]
     }[kind];
     lesson.replaceChildren();

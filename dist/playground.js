@@ -165,7 +165,7 @@
     let index=0;
     const broadcastNext=()=>{
       if(token!==revision||!packetState)return;
-      if(index>=targets.length){advance(token);return;}
+      if(index>=targets.length){p.pending.push(item);advance(token);return;}
       const target=targets[index++],key=item.id+"|"+target.id;
       p.forwarded.add(key);
       p.state="moving";animating=true;send.disabled=true;

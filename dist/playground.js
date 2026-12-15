@@ -16,7 +16,7 @@
   const nodeBy=id=>nodes.find(n=>n.id===id);
   const width=()=>Math.max(1,stage.clientWidth), height=()=>Math.max(1,stage.clientHeight);
   const range=()=>Math.min(radioRange,Math.min(width(),height())*.31);
-  const pos=n=>({x:n.x/100*width(),y:n.y/100*height()});
+  const pos=n=>{const u=Math.min(width(),height());return{x:width()/2+(n.x-50)/100*u,y:height()/2+(n.y-50)/100*u}};
   const dist=(a,b)=>{const p=pos(a),q=pos(b);return Math.hypot(p.x-q.x,p.y-q.y)};
   const crossesObstacle=(a,b)=>{
     if(!obstacles.length)return false;
@@ -85,7 +85,7 @@
     svg.replaceChildren(fragment);
     for(const n of nodes){
       const button=elements.get(n.id);
-      button.style.left=n.x+"%";button.style.top=n.y+"%";
+      button.style.setProperty("--node-x",n.x);button.style.setProperty("--node-y",n.y);
       button.classList.toggle("is-source",n.id===sender.value);
       button.classList.toggle("is-target",n.id===receiver.value);
       button.classList.toggle("is-current",n.id===packetState?.current);
@@ -236,9 +236,9 @@
     });
     button.addEventListener("pointermove",ev=>{
       if(pointer!==ev.pointerId)return;
-      const rect=stage.getBoundingClientRect();
-      n.x=clamp((ev.clientX-rect.left)/rect.width*100,8,92);
-      n.y=clamp((ev.clientY-rect.top)/rect.height*100,10,90);render();
+      const rect=stage.getBoundingClientRect(),u=Math.min(rect.width,rect.height);
+      n.x=clamp(50+(ev.clientX-rect.left-rect.width/2)/u*100,8,92);
+      n.y=clamp(50+(ev.clientY-rect.top-rect.height/2)/u*100,10,90);render();
     });
     const end=ev=>{
       if(pointer!==ev.pointerId)return;
@@ -259,8 +259,21 @@
     });
     button.addEventListener("click",ev=>{
       ev.stopPropagation();
+      if(mode==="disable"){
+        const disabling=!n.disabled;
+        n.disabled=disabling;
+        if(packetState&&animating){
+          revision++;animating=false;send.disabled=false;
+          const current=nodeBy(packetState.current);
+          if(current&&!packetState.queue.some(item=>item.id===current.id)&&current.id!==packetState.destination)
+            packetState.queue.unshift({id:current.id,ttl:packetState.ttl,hops:packetState.hops});
+          packetState.state="waiting";packet.classList.add("is-waiting");
+        }
+        tell(disabling?"Узел "+n.id+" отключён. Связи и маршрут пересчитаны.":"Узел "+n.id+" снова в сети.",disabling?"waiting":"idle");
+        render();if(!disabling)attemptResume();return;
+      }
       if(mode!=="remove")return;
-      if(n.id==="A"||n.id==="B"){tell("A и B — базовые узлы. Их можно перемещать.");return}
+      if(n.id==="A"||n.id==="B"){tell("A и B — базовые узлы. Их можно перемещать и отключать.");return}
       if(packetState?.current===n.id){tell("На этом узле сейчас хранится пакет.","waiting");return}
       if(packetState&&(n.id===packetState.destination||n.id===sender.value)){cancelPacket()}
       else if(packetState&&animating){revision++;animating=false;packetState.state="waiting";send.disabled=false}
@@ -307,7 +320,8 @@
   stage.addEventListener("click",ev=>{
     if(mode!=="add"||ev.target.closest(".playground-node"))return;
     const rect=stage.getBoundingClientRect();
-    addRelay((ev.clientX-rect.left)/rect.width*100,(ev.clientY-rect.top)/rect.height*100);
+    const u=Math.min(rect.width,rect.height);
+    addRelay(50+(ev.clientX-rect.left-rect.width/2)/u*100,50+(ev.clientY-rect.top-rect.height/2)/u*100);
   });
   for(const select of [sender,receiver])select.addEventListener("change",()=>{
     cancelPacket();render();tell("Узлы выбраны. Отправьте новый пакет.");
@@ -326,8 +340,8 @@
     preset.addEventListener("change",()=>loadPreset(preset.value));toolbar.appendChild(preset);
     tool("Вышка / Mesh",()=>showLesson("tower"));
     tool("Препятствия",()=>{obstacles=obstacles.length?[]:[{x:width()*.5,y:height()*.5,r:58}];scenario="obstacles";tell(obstacles.length?"Условная зона помех включена. Это визуальная модель нестабильной связи, а не физическая функция протокола.":"Условная зона помех отключена.");render()});
-    tool("Курьер Store & Forward",()=>{courierMode=!courierMode;showLesson("courier");tell("Пакет остаётся в очереди узла, пока не появится доступный маршрут. Попробуйте отключить ретранслятор, отправить пакет и восстановить связь.")});
-    tool("Шифрование",()=>showLesson("crypto"));
+    tool("Как работает Store & Forward",()=>{showLesson("courier");tell("Отключите промежуточный узел во время передачи, затем восстановите его и проследите за очередью пакета.")});
+    tool("Как работает шифрование",()=>showLesson("crypto"));
   }
   const controls=shell.querySelector(".playground-controls");
   if(controls){
@@ -370,7 +384,7 @@
   shell.addEventListener("pointerdown",stopDemo,{once:true});
   shell.addEventListener("keydown",stopDemo,{once:true});
   send.addEventListener("click",stopDemo,{once:true});
-  if("IntersectionObserver" in window){
+  if("IntersectionObserver" in window&&!window.matchMedia("(pointer: coarse)").matches){
     const observer=new IntersectionObserver(entries=>{
       if(entries.some(e=>e.isIntersecting)&&!interacted&&!demoTimer){
         demoTimer=setTimeout(()=>{if(!interacted){tell("Автодемо: пакет проходит через сеть. Попробуйте переместить узел или отключить ретранслятор.");start()}},700);

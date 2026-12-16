@@ -118,7 +118,7 @@ if(newsTrack){
     <div class="news-card-content">
       <p class="news-card-version">NODRA / BRAND UPDATE</p>
       <h3 id="news-nodramesh-title">NODRATECH СТАНОВИТСЯ NODRAMESH.</h3>
-      <p>Мы обновляем название экосистемы: вместо NodraTech — NodraMesh. Решение связано с тем, что название NodraTech уже использует компания в Италии. Новое имя точнее отражает направление проекта — mesh-технологии и независимые коммуникации.</p>
+      <p>Мы обновляем название экосистемы: вместо NodraTech — NodraMesh. Новое имя точнее отражает направление проекта — mesh-технологии и независимые коммуникации.</p>
       <p>Меняется название бренда. Проект Nodra, его разработки и направление развития продолжаются.</p>
     </div>`;
   const rebrandStyle=document.createElement('style');

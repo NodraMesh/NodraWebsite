@@ -104,7 +104,7 @@ if(newsTrack){
     <div class="news-card-content">
       <p class="news-card-version">SUBTRACK / COMEBACK</p>
       <h3 id="news-subtracking-title">SUBTRACKING ВОЗВРАЩАЕТСЯ.</h3>
-      <p>Мы возобновляем развитие SubTracking — Telegram Mini App для учёта и контроля подписок. Проект возвращается с новым этапом развития в экосистеме NodraTech.</p>
+      <p>Мы возобновляем развитие SubTracking — Telegram Mini App для учёта и контроля подписок. Проект возвращается с новым этапом развития в экосистеме NodraMesh.</p>
       <a class="news-card-link" href="https://t.me/SubTracking_app" target="_blank" rel="noopener noreferrer">ОТКРЫТЬ МИНИ-ПРИЛОЖЕНИЕ <span aria-hidden="true">↗</span></a>
     </div>`;
   newsTrack.prepend(card);

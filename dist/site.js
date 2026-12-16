@@ -108,6 +108,28 @@ if(newsTrack){
       <a class="news-card-link" href="https://t.me/SubTracking_app" target="_blank" rel="noopener noreferrer">ОТКРЫТЬ МИНИ-ПРИЛОЖЕНИЕ <span aria-hidden="true">↗</span></a>
     </div>`;
   newsTrack.prepend(card);
+
+  // NodraTech → NodraMesh rebrand announcement, displayed after the SubTracking comeback.
+  const rebrand=document.createElement('article');
+  rebrand.className='news-card news-card--rebrand';
+  rebrand.setAttribute('aria-labelledby','news-nodramesh-title');
+  rebrand.innerHTML=`
+    <div class="news-card-meta"><time datetime="2026-12-16">16 декабря 2026</time><span>ОБНОВЛЕНИЕ БРЕНДА</span></div>
+    <div class="news-card-content">
+      <p class="news-card-version">NODRA / BRAND UPDATE</p>
+      <h3 id="news-nodramesh-title">NODRATECH СТАНОВИТСЯ NODRAMESH.</h3>
+      <p>Мы обновляем название экосистемы: вместо NodraTech — NodraMesh. Решение связано с тем, что название NodraTech уже использует компания в Италии. Новое имя точнее отражает направление проекта — mesh-технологии и независимые коммуникации.</p>
+      <p>Меняется название бренда. Проект Nodra, его разработки и направление развития продолжаются.</p>
+    </div>`;
+  const rebrandStyle=document.createElement('style');
+  rebrandStyle.textContent=`
+    .news-card--rebrand{border-color:rgba(255,200,61,.2)!important}
+    .news-card--rebrand .news-card-meta span{color:#d8b64e;border-color:rgba(255,200,61,.25)}
+    .news-card--rebrand .news-card-version{color:#d8b64e}
+    .news-card--rebrand h3{font-weight:700}
+  `;
+  document.head.append(rebrandStyle);
+  card.after(rebrand);
 }
 
 // Always open the news carousel at its newest item.

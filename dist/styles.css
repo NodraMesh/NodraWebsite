@@ -486,3 +486,22 @@ body{
     background:#070709;
   }
 }
+
+
+/* Featured image news cards use the same hover response as text cards. */
+.news-card--featured{
+  transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s ease,border-color .32s ease;
+}
+.news-card--featured:hover,
+.news-card--featured:focus-within{
+  transform:translateY(-3px);
+  border-color:rgba(255,255,255,.42);
+  box-shadow:0 28px 64px -30px rgba(0,0,0,.96),0 0 24px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.16);
+}
+@media(prefers-reduced-motion:reduce){
+  .news-card--featured{transition:none}
+  .news-card--featured:hover,.news-card--featured:focus-within{transform:none}
+}
+@media(hover:none),(pointer:coarse){
+  .news-card--featured:hover{transform:none}
+}

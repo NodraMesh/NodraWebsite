@@ -505,3 +505,46 @@ body{
 @media(hover:none),(pointer:coarse){
   .news-card--featured:hover{transform:none}
 }
+
+/* Prohster Development introduction and independent section */
+.pd-intro-backdrop{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:clamp(12px,3vw,34px);background:rgba(0,0,0,.68);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+.pd-intro-backdrop[hidden]{display:none}
+.pd-intro-dialog{position:relative;width:min(760px,100%);max-height:min(86dvh,850px);overflow:hidden;background:linear-gradient(145deg,#111 0%,#080808 70%);border:1px solid #333;border-radius:18px;box-shadow:0 30px 100px #000b}
+.pd-intro-scroll{max-height:min(86dvh,850px);overflow-y:auto;overscroll-behavior:contain;padding:clamp(28px,6vw,64px);scrollbar-width:thin;scrollbar-color:#555 transparent}
+.pd-intro-close{position:absolute;z-index:2;right:14px;top:12px;width:38px;height:38px;border:1px solid #3a3a3a;border-radius:50%;background:#111;color:#eee;font-size:25px;cursor:pointer}
+.pd-eyebrow,.pd-kicker,.pd-direction-index{font:10px var(--font-mono);letter-spacing:.16em;color:#999}
+.pd-wordmark{margin-top:22px;font-size:clamp(34px,8vw,66px);font-weight:800;line-height:.91;letter-spacing:-.075em;color:#fff}
+.pd-wordmark span{font-size:.58em;letter-spacing:.015em}
+.pd-tagline{margin-top:16px;color:#aaa;font-size:12px;letter-spacing:.12em}
+.pd-rule{height:1px;background:#303030;margin:30px 0}
+.pd-intro-scroll h2{margin:13px 0;font-size:clamp(26px,5vw,42px);letter-spacing:-.055em}
+.pd-lead{max-width:570px;color:#b8b8b8;line-height:1.75;font-size:14px}
+.pd-directions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0}
+.pd-directions article,.pd-section-card{padding:22px;border:1px solid #292929;border-radius:12px;background:linear-gradient(145deg,#121212,#0a0a0a)}
+.pd-directions h3{margin:14px 0 8px;font-size:17px}
+.pd-directions p,.pd-footnote{font-size:13px;line-height:1.7;color:#aaa}
+.pd-cta{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:24px;padding:16px 18px;background:#f1f1f1;color:#090909;border-radius:8px;font-size:11px;font-weight:800;letter-spacing:.06em}
+.pd-continue{display:block;margin:15px auto 0;padding:10px;border:0;background:none;color:#aaa;font:12px var(--font-sans);cursor:pointer}
+.pd-section{padding-block:100px;border-top:1px solid #1e1e1e}
+.pd-section-heading{max-width:760px;margin-bottom:34px}
+.pd-section-heading h2{margin:15px 0;font-size:clamp(34px,6vw,64px);letter-spacing:-.065em}
+.pd-section-heading h2 span{color:#858585}
+.pd-section-heading>p:last-child{max-width:650px;color:#aaa;line-height:1.8}
+.pd-section-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pd-section-card>span,.pd-news-item div>span{font:10px var(--font-mono);letter-spacing:.12em;color:#999}
+.pd-section-card h3{margin:18px 0 10px;font-size:24px}
+.pd-section-card p{color:#aaa;font-size:13px;line-height:1.75}
+.pd-projects{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.pd-projects>*{padding:8px 11px;border:1px solid #333;border-radius:6px;color:#ddd;font-size:12px}
+.pd-news{margin-top:64px;border-top:1px solid #303030}
+.pd-news-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:25px 0}
+.pd-news-heading h3{margin-top:9px;font-size:clamp(22px,4vw,32px);letter-spacing:-.04em}
+.pd-news-label{font:9px var(--font-mono);letter-spacing:.1em;color:#888}
+.pd-news-item{display:grid;grid-template-columns:145px 1fr;gap:24px;padding:24px 0;border-top:1px solid #242424}
+.pd-news-item time{font:11px var(--font-mono);color:#888}
+.pd-news-item h4{margin:8px 0;font-size:18px}
+.pd-news-item p{max-width:700px;color:#aaa;font-size:13px;line-height:1.7}
+.pd-disclaimer{margin-top:28px;color:#666;font-size:10px;line-height:1.6}
+body.pd-modal-open{overflow:hidden}
+@media(max-width:700px){.pd-intro-backdrop{padding:10px}.pd-intro-dialog,.pd-intro-scroll{max-height:90dvh}.pd-intro-scroll{padding:34px 22px 26px}.pd-directions,.pd-section-grid{grid-template-columns:1fr}.pd-section{padding-block:68px}.pd-news-item{grid-template-columns:1fr;gap:9px}.pd-news-heading{align-items:start;flex-direction:column}.pd-news-label{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.pd-intro-backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}}

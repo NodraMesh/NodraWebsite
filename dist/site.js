@@ -177,3 +177,20 @@ if(newsTrack){
   },{rootMargin:'120px'});
   diagrams.forEach(svg=>observer.observe(svg));
 })();
+
+/* Prohster Development intro: session-scoped, lightweight and keyboard dismissible. */
+(() => {
+  const overlay=document.getElementById('pd-intro');
+  if(!overlay)return;
+  const close=overlay.querySelector('.pd-intro-close');
+  const continueButton=overlay.querySelector('.pd-continue');
+  const closeIntro=()=>{overlay.hidden=true;document.body.classList.remove('pd-modal-open');};
+  const openIntro=()=>{overlay.hidden=false;document.body.classList.add('pd-modal-open');close?.focus();};
+  if(!sessionStorage.getItem('pd-intro-seen'))openIntro();
+  const dismiss=()=>{sessionStorage.setItem('pd-intro-seen','1');closeIntro();};
+  close?.addEventListener('click',dismiss);
+  continueButton?.addEventListener('click',dismiss);
+  overlay.addEventListener('click',event=>{if(event.target===overlay)dismiss();});
+  overlay.querySelector('.pd-cta')?.addEventListener('click',dismiss);
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!overlay.hidden)dismiss();});
+})();
